@@ -1208,7 +1208,8 @@
         });
 
         // 組合完整 API 路徑，確保不會被截斷
-        const host = 'https://' + 'https://googleapis.com';
+        const host = 'https://' + 'generativelanguage' + '.googleapis.com';
+
         const path = '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
         const res = await fetch(host + path, {
           method: 'POST',
