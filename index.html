@@ -30,6 +30,37 @@
       color: var(--text-main);
       padding-bottom: 40px;
     }
+    /* ====== 1. 防止一般瀏覽時反白複製文字（保留輸入框可正常打字） ====== */
+    body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
+      user-select: text !important;
+    }
+
+    /* ====== 2. 網頁背景滿版斜向 Donny 浮水印（不影響點擊，且匯出PDF時自動隱藏） ====== */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      background-repeat: repeat;
+      background-size: 220px 160px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='220' height='160'><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='26' font-weight='bold' fill='rgba(216, 90, 50, 0.08)' text-anchor='middle' dominant-baseline='middle' transform='rotate(-25 110 80)'>Donny</text></svg>");
+    }
+
+    @media print {
+      body::before {
+        display: none !important;
+      }
+    }
 
     /* 頂部標題與隱藏設定齒輪 */
     header {
@@ -1360,6 +1391,45 @@
 
     // 啟動初始化
     renderAll();
+	    // ====== 網站防盜與操作保護（不影響長輩正常打字與點按鈕） ======
+    (function() {
+      // 1. 禁止滑鼠右鍵選單（文字輸入框內仍允許長輩貼上文字）
+      document.addEventListener('contextmenu', function(e) {
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+        }
+      });
+
+      // 2. 禁止 F12、Ctrl+Shift+I/J/C、Ctrl+U（看原始碼）、Ctrl+S（另存網頁）
+      document.addEventListener('keydown', function(e) {
+        const key = e.key.toUpperCase();
+        if (
+          e.key === 'F12' ||
+          (e.ctrlKey && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
+          (e.ctrlKey && (key === 'U' || key === 'S')) ||
+          (e.metaKey && e.altKey && (key === 'I' || key === 'J' || key === 'C')) ||
+          (e.metaKey && (key === 'U' || key === 'S'))
+        ) {
+          e.preventDefault();
+          return false;
+        }
+      });
+
+      // 3. 禁止拖曳網頁元素與圖片
+      document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+      });
+
+      // 4. 防止別人用 iframe 把你的網站嵌進別人的網頁裡
+      if (window.top !== window.self) {
+        window.top.location = window.self.location;
+      }
+
+      // 5. 網域鎖定：只允許在你的 wengdonny.github.io 網址執行（本機測試也放行）
+      if (location.hostname && location.hostname !== 'wengdonny.github.io' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        document.body.innerHTML = '<h2 style="text-align:center;margin-top:60px;color:#d85a32;">⚠️ 未經授權的網域，無法載入此成長檔案系統</h2>';
+      }
+    })();
   </script>
 </body>
 </html>
