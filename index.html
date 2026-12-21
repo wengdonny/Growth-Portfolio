@@ -1223,8 +1223,15 @@
           .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent'))
           .map(m => m.name.replace('models/', ''));
 
-        const preferred = availableModels.filter(name => name.includes('flash') && !name.includes('lite') && !name.includes('8b'));
-        const candidateModels = [...new Set([...preferred, ...availableModels])];
+        const preferred = availableModels.filter(name =>
+          name.includes('flash') &&
+          !name.includes('image') &&
+          !name.includes('tts') &&
+          !name.includes('audio') &&
+          !name.includes('lite') &&
+          !name.includes('8b')
+        );
+        const candidateModels = [...new Set([...preferred, ...availableModels.filter(n => !n.includes('image') && !n.includes('tts'))])];
 
         if (candidateModels.length === 0) {
           throw new Error('找不到可用的識圖模型，請確認金鑰權限。');
