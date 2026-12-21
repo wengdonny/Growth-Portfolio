@@ -105,21 +105,27 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
 .preview-card .draggable { border: none !important; }
 #printContainer { display: none; }
 @media print {
-  @page { size: A4 portrait; margin: 0; }
+  @page { size: A4 portrait; margin: 5mm; }
   html, body {
-    width: 210mm; height: auto !important; margin: 0 !important; padding: 0 !important;
+    margin: 0 !important; padding: 0 !important;
     background: #fff !important; display: block !important;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   .sidebar, .workspace, .preview-modal { display: none !important; }
   #printContainer { display: block !important; margin: 0; padding: 0; }
   .print-page {
-    width: 210mm; height: 296mm; position: relative; overflow: hidden;
-    background-size: cover; background-position: center;
-    page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid;
+    width: 100%; height: 98vh; max-height: 275mm;
+    position: relative; overflow: hidden;
+    display: flex; justify-content: center; align-items: flex-start;
+    page-break-after: always; break-after: page;
+    page-break-inside: avoid; break-inside: avoid;
   }
   .print-page:last-child { page-break-after: auto; break-after: auto; }
-  .print-inner { width: 595px; height: 842px; transform: scale(1.33); transform-origin: top left; position: relative; }
+  .print-inner {
+    width: 595px; height: 842px;
+    transform: scale(1.22); transform-origin: top center;
+    position: relative; flex-shrink: 0;
+  }
   .print-page .draggable { border: none !important; }
 }
 </style>
