@@ -931,13 +931,16 @@
         return;
       }
 
-      // 內頁（1~6張）
-      let cardsHTML = '';
-      for (let i = 0; i < page.count; i++) {
-if (!page.slots[i]) page.slots[i] = { img: null, caption: '', scale: 1, offsetX: 0, offsetY: 0 };
-const slot = page.slots[i];
-cardsHTML += buildPhotoCardHTML(i, slot, slot.caption || '', theme.border, page.deco, false);
+    // 內頁 (1~6張)
+    if (!Array.isArray(page.slots)) page.slots = [];
+    let cardsHTML = '';
+    for (let i = 0; i < (page.count || 3); i++) {
+      if (!page.slots[i]) {
+        page.slots[i] = { img: null, caption: '', scale: 1, offsetX: 0, offsetY: 0 };
       }
+      const slot = page.slots[i];
+      cardsHTML += buildPhotoCardHTML(i, slot, slot.caption || '', theme.border, page.deco, false);
+    }
 
       sheet.innerHTML = `
         <div class="a4-header">
