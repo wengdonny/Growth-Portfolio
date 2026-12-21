@@ -1,1 +1,392 @@
-html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>幼兒成長檔案製作器</title>
+<style>
+* { box-sizing: border-box; font-family: "Noto Sans TC", "PingFang TC", sans-serif; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: #eef2f7; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+@media (min-width: 900px) {
+  body { flex-direction: row; height: 100vh; overflow: hidden; }
+  .sidebar { width: 350px; height: 100vh; overflow-y: auto; border-right: 1px solid #dce3ec; border-bottom: none; }
+  .workspace { flex: 1; height: 100vh; overflow-y: auto; }
+}
+.sidebar { width: 100%; background: #fff; border-bottom: 1px solid #dce3ec; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.sidebar h2 { margin: 0; font-size: 18px; color: #2b547e; }
+.panel-group { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.panel-group h3 { margin: 0 0 2px; font-size: 14px; color: #475569; }
+label { font-size: 13px; color: #475569; display: flex; flex-direction: column; gap: 4px; }
+input[type="text"], input[type="password"], input[type="date"], textarea { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; width: 100%; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button { padding: 9px 12px; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+button:disabled { opacity: 0.6; }
+.btn-primary { background: #3b82f6; color: #fff; }
+.btn-secondary { background: #e2e8f0; color: #334155; }
+.btn-danger { background: #fee2e2; color: #b91c1c; }
+.btn-ai { background: #8b5cf6; color: #fff; }
+.sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sticker-btn { font-size: 24px; background: #fff; border: 1px solid #e2e8f0; padding: 6px; border-radius: 8px; }
+.workspace { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 14px; gap: 14px; }
+.topbar { width: 100%; max-width: 620px; display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px 12px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); gap: 8px; flex-wrap: wrap; }
+.page-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab-btn { background: #f1f5f9; color: #475569; padding: 7px 11px; }
+.tab-btn.active { background: #2563eb; color: #fff; }
+.canvas-wrapper { width: 100%; display: flex; justify-content: center; overflow: hidden; }
+.page-canvas { width: 595px; height: 842px; background-color: #fffdf7; background-size: cover; background-position: center; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); position: relative; overflow: hidden; flex-shrink: 0; border: 1px solid #e2e8f0; transform-origin: top center; }
+.cover-title { position: absolute; top: 90px; left: 50%; transform: translateX(-50%); font-size: 64px; font-weight: 900; letter-spacing: 8px; color: #2b547e; text-shadow: 2px 2px 0px rgba(255,255,255,0.85); white-space: nowrap; user-select: none; }
+.draggable { position: absolute; cursor: move; user-select: none; touch-action: none; padding: 6px 12px; border-radius: 8px; border: 2px dashed rgba(59,130,246,0.45); }
+.info-box { background: rgba(255, 255, 255, 0.88); box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-size: 22px; font-weight: 700; color: #334155; white-space: nowrap; }
+.sticker-item { font-size: 48px; line-height: 1; padding: 4px; border-color: transparent; }
+.sticker-item.selected { border-color: #ef4444; background: rgba(255,255,255,0.4); }
+.del-badge { position: absolute; top: -12px; right: -12px; width: 26px; height: 26px; border-radius: 50%; background: #ef4444; color: #fff; font-size: 14px; font-weight: bold; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.25); cursor: pointer; }
+.inner-page-layout { width: 100%; height: 100%; padding: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.page-badge { position: absolute; top: 24px; right: 28px; background: rgba(255,255,255,0.85); padding: 4px 12px; border-radius: 20px; font-size: 13px; color: #64748b; font-weight: 600; }
+.photo-frame { width: 460px; height: 420px; background: rgba(255,255,255,0.88); border: 8px solid #fff; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; overflow: hidden; color: #94a3b8; font-size: 16px; }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.caption-card { width: 460px; background: rgba(255,255,255,0.92); padding: 18px 22px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); font-size: 20px; line-height: 1.6; color: #1e293b; text-align: center; min-height: 84px; display: flex; align-items: center; justify-content: center; }
+.hint { font-size: 12px; color: #64748b; line-height: 1.4; }
+.status-text { font-size: 12px; color: #7c3aed; font-weight: 600; }
+@media print {
+  body { background: #fff; display: block; }
+  .sidebar, .topbar, .del-badge { display: none !important; }
+  .workspace { padding: 0; }
+  .canvas-wrapper { height: auto !important; }
+  .page-canvas { transform: none !important; box-shadow: none; border: none; margin: 0; }
+  .draggable { border: none !important; }
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <h2>🎨 成長檔案編輯器</h2>
+  <div class="panel-group">
+    <h3>🤖 AI 識圖金鑰（選填，僅存於本機）</h3>
+    <label>Google Gemini API Key
+      <input type="password" id="inputApiKey" placeholder="貼上 AIza 開頭的金鑰..." onchange="saveApiKey(this.value)" />
+    </label>
+    <div class="hint">填入後上傳照片會<strong>自動看圖寫出 10–25 字敘述</strong>；未填則用內建句庫。</div>
+  </div>
+  <div class="panel-group">
+    <h3>1. 頁面管理（2～5 頁）</h3>
+    <div class="row">
+      <button class="btn-primary" onclick="addPage()">＋ 新增內頁</button>
+      <button class="btn-danger" onclick="removeCurrentPage()">刪除本頁</button>
+    </div>
+    <div class="hint">目前總頁數：<span id="totalPagesText">3</span> / 5 頁</div>
+  </div>
+  <div class="panel-group" id="coverSettings">
+    <h3>2. 封面資料（下方畫布可用手指拖曳）</h3>
+    <label>封面大標題 <input type="text" id="inputTitle" value="成長檔案" oninput="updateCoverData()" /></label>
+    <label>幼兒姓名 <input type="text" id="inputName" value="王小明" oninput="updateCoverData()" /></label>
+    <label>出生日期 <input type="date" id="inputBirth" value="2023-05-12" oninput="updateCoverData()" /></label>
+    <div class="hint">💡 手指按住下方畫布的「姓名」或「出生日期」即可滑動微調位置。</div>
+  </div>
+  <div class="panel-group" id="innerSettings" style="display:none;">
+    <h3>2. 本頁照片與敘述（可直接修改）</h3>
+    <label>上傳孩子照片（上傳後自動 AI 識圖） <input type="file" id="inputPhoto" accept="image/*" onchange="uploadPhoto(event)" /></label>
+    <label>圖片說明文字（AI 生成後可自行修改） <textarea id="inputCaption" rows="3" maxlength="50" oninput="updateCaptionText()"></textarea></label>
+    <div class="row" style="justify-content:space-between;">
+      <span class="hint">目前字數：<strong id="charCount">0</strong> 字</span>
+      <button class="btn-ai" id="btnAiCaption" onclick="generateAICaption()">✨ AI 重新識圖生成</button>
+    </div>
+    <div class="status-text" id="aiStatus"></div>
+  </div>
+  <div class="panel-group">
+    <h3>3. 本頁背景樣式</h3>
+    <label>背景顏色 <input type="color" id="inputBgColor" value="#fffdf7" onchange="changeBgColor(this.value)" style="width:100%; height:38px; padding:2px;" /></label>
+    <label>上傳背景圖片 <input type="file" id="inputBgImage" accept="image/*" onchange="uploadBgImage(event)" /></label>
+    <button class="btn-secondary" onclick="clearBgImage()">移除背景圖片</button>
+  </div>
+  <div class="panel-group">
+    <h3>4. 新增小圖案（點一下加入）</h3>
+    <div class="sticker-grid">
+      <button class="sticker-btn" onclick="addSticker('⭐')">⭐</button>
+      <button class="sticker-btn" onclick="addSticker('❤️')">❤️</button>
+      <button class="sticker-btn" onclick="addSticker('🌈')">🌈</button>
+      <button class="sticker-btn" onclick="addSticker('🦖')">🦖</button>
+      <button class="sticker-btn" onclick="addSticker('☁️')">☁️</button>
+      <button class="sticker-btn" onclick="addSticker('🌸')">🌸</button>
+      <button class="sticker-btn" onclick="addSticker('🎈')">🎈</button>
+      <button class="sticker-btn" onclick="addSticker('👑')">👑</button>
+    </div>
+    <div class="hint">加入後可用手指拖曳；<strong>點一下貼紙</strong>出現紅色「✕」可刪除。</div>
+  </div>
+</aside>
+
+<main class="workspace">
+  <div class="topbar">
+    <div class="page-tabs" id="pageTabs"></div>
+    <button class="btn-primary" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+  </div>
+  <div class="canvas-wrapper" id="canvasWrapper">
+    <div class="page-canvas" id="canvas"></div>
+  </div>
+</main>
+<script>
+var pages = new Array(
+  { type: 'cover', bgColor: '#fff8e7', bgImage: '', title: '成長檔案', name: '王小明', birth: '2023-05-12', namePos: { x: 185, y: 360 }, birthPos: { x: 155, y: 430 }, stickers: new Array({ id: 1, icon: '🌈', x: 70, y: 60 }, { id: 2, icon: '🦖', x: 460, y: 680 }) },
+  { type: 'inner', bgColor: '#f0f9ff', bgImage: '', photo: '', caption: '開心地探索新玩具，臉上掛著滿滿的笑容！', stickers: new Array({ id: 3, icon: '⭐', x: 55, y: 55 }) },
+  { type: 'inner', bgColor: '#fdf2f8', bgImage: '', photo: '', caption: '今天和好朋友一起玩積木，專注的模樣好可愛。', stickers: new Array({ id: 4, icon: '🎈', x: 480, y: 60 }) }
+);
+var currentIndex = 0, currentScale = 1, selectedStickerId = null;
+var sampleCaptions = new Array('專注地動手操作教具，展現滿滿的好奇心！', '露出燦爛的笑容，和大家一起享受快樂時光。', '勇敢嘗試新事物，跨出成長的一大步真棒！', '認真聽故事的模樣好可愛，眼神閃閃發亮呢。', '開心地在戶外奔跑探索，充滿無限的活力！', '和好朋友分享玩具，學會合作與溫暖的互動。');
+
+document.getElementById('inputApiKey').value = localStorage.getItem('gemini_api_key') || '';
+function saveApiKey(val) { localStorage.setItem('gemini_api_key', val.trim()); }
+
+function adjustCanvasScale() {
+  var wrapper = document.getElementById('canvasWrapper');
+  var canvas = document.getElementById('canvas');
+  currentScale = wrapper.clientWidth < 595 ? wrapper.clientWidth / 595 : 1;
+  canvas.style.transform = 'scale(' + currentScale + ')';
+  wrapper.style.height = (842 * currentScale) + 'px';
+}
+window.addEventListener('resize', adjustCanvasScale);
+
+function renderTabs() {
+  var tabs = document.getElementById('pageTabs');
+  tabs.innerHTML = '';
+  pages.forEach(function(p, idx) {
+    var btn = document.createElement('button');
+    btn.className = 'tab-btn' + (idx === currentIndex ? ' active' : '');
+    btn.textContent = idx === 0 ? '第 1 頁（封面）' : '第 ' + (idx + 1) + ' 頁';
+    btn.onclick = function() { currentIndex = idx; selectedStickerId = null; document.getElementById('aiStatus').textContent = ''; renderAll(); };
+    tabs.appendChild(btn);
+  });
+  document.getElementById('totalPagesText').textContent = pages.length;
+}
+
+function renderSidebar() {
+  var page = pages.at(currentIndex);
+  document.getElementById('inputBgColor').value = page.bgColor;
+  document.getElementById('inputBgImage').value = '';
+  if (page.type === 'cover') {
+    document.getElementById('coverSettings').style.display = 'flex';
+    document.getElementById('innerSettings').style.display = 'none';
+    document.getElementById('inputTitle').value = page.title;
+    document.getElementById('inputName').value = page.name;
+    document.getElementById('inputBirth').value = page.birth;
+  } else {
+    document.getElementById('coverSettings').style.display = 'none';
+    document.getElementById('innerSettings').style.display = 'flex';
+    document.getElementById('inputPhoto').value = '';
+    document.getElementById('inputCaption').value = page.caption;
+    document.getElementById('charCount').textContent = page.caption.length;
+  }
+}
+
+function renderCanvas() {
+  var canvas = document.getElementById('canvas');
+  var page = pages.at(currentIndex);
+  canvas.innerHTML = '';
+  canvas.style.backgroundColor = page.bgColor;
+  canvas.style.backgroundImage = page.bgImage ? 'url(' + page.bgImage + ')' : 'none';
+  canvas.onclick = function(e) { if (e.target === canvas) { selectedStickerId = null; renderCanvas(); } };
+
+  if (page.type === 'cover') {
+    var titleEl = document.createElement('div');
+    titleEl.className = 'cover-title';
+    titleEl.textContent = page.title || '成長檔案';
+    canvas.appendChild(titleEl);
+
+    var nameEl = document.createElement('div');
+    nameEl.className = 'draggable info-box';
+    nameEl.style.left = page.namePos.x + 'px';
+    nameEl.style.top = page.namePos.y + 'px';
+    nameEl.textContent = '姓名：' + page.name;
+    makeDraggable(nameEl, function(x, y) { page.namePos = { x: x, y: y }; });
+    canvas.appendChild(nameEl);
+
+    var birthEl = document.createElement('div');
+    birthEl.className = 'draggable info-box';
+    birthEl.style.left = page.birthPos.x + 'px';
+    birthEl.style.top = page.birthPos.y + 'px';
+    birthEl.textContent = '出生日期：' + page.birth;
+    makeDraggable(birthEl, function(x, y) { page.birthPos = { x: x, y: y }; });
+    canvas.appendChild(birthEl);
+  } else {
+    var layout = document.createElement('div');
+    layout.className = 'inner-page-layout';
+    var badge = document.createElement('div');
+    badge.className = 'page-badge';
+    badge.textContent = pages.at(0).name + ' 的成長紀錄 · P.' + (currentIndex + 1);
+    layout.appendChild(badge);
+
+    var frame = document.createElement('div');
+    frame.className = 'photo-frame';
+    if (page.photo) {
+      var img = document.createElement('img');
+      img.src = page.photo;
+      frame.appendChild(img);
+    } else {
+      frame.textContent = '📷 請從上方上傳幼兒照片';
+    }
+    layout.appendChild(frame);
+
+    var caption = document.createElement('div');
+    caption.className = 'caption-card';
+    caption.textContent = page.caption || '（尚未輸入圖片敘述）';
+    layout.appendChild(caption);
+    canvas.appendChild(layout);
+  }
+
+  page.stickers.forEach(function(st) {
+    var stEl = document.createElement('div');
+    stEl.className = 'draggable sticker-item' + (selectedStickerId === st.id ? ' selected' : '');
+    stEl.style.left = st.x + 'px';
+    stEl.style.top = st.y + 'px';
+    stEl.textContent = st.icon;
+    if (selectedStickerId === st.id) {
+      var delBtn = document.createElement('div');
+      delBtn.className = 'del-badge';
+      delBtn.textContent = '✕';
+      delBtn.onclick = function(e) {
+        e.stopPropagation();
+        page.stickers = page.stickers.filter(function(item) { return item.id !== st.id; });
+        selectedStickerId = null;
+        renderCanvas();
+      };
+      stEl.appendChild(delBtn);
+    }
+    makeDraggable(stEl, function(x, y) { st.x = x; st.y = y; }, function() { selectedStickerId = st.id; renderCanvas(); });
+    canvas.appendChild(stEl);
+  });
+}
+
+function makeDraggable(el, onEnd, onTap) {
+  var startX, startY, origX, origY, moved = false;
+  function onStart(cx, cy) { startX = cx; startY = cy; origX = el.offsetLeft; origY = el.offsetTop; moved = false; }
+  function onMove(cx, cy) {
+    var dx = (cx - startX) / currentScale, dy = (cy - startY) / currentScale;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+    var nx = Math.max(0, Math.min(540, Math.round(origX + dx)));
+    var ny = Math.max(0, Math.min(790, Math.round(origY + dy)));
+    el.style.left = nx + 'px'; el.style.top = ny + 'px';
+    onEnd(nx, ny);
+  }
+  el.addEventListener('mousedown', function(e) {
+    if (e.target.classList.contains('del-badge')) return;
+    e.preventDefault(); onStart(e.clientX, e.clientY);
+    function mh(ev) { onMove(ev.clientX, ev.clientY); }
+    function uh() { document.removeEventListener('mousemove', mh); document.removeEventListener('mouseup', uh); if (!moved && onTap) onTap(); }
+    document.addEventListener('mousemove', mh); document.addEventListener('mouseup', uh);
+  });
+  el.addEventListener('touchstart', function(e) { if (!e.target.classList.contains('del-badge') && e.touches.length === 1) { var t = e.touches.item(0); onStart(t.clientX, t.clientY); } }, { passive: true });
+  el.addEventListener('touchmove', function(e) { if (e.touches.length === 1) { e.preventDefault(); var t = e.touches.item(0); onMove(t.clientX, t.clientY); } }, { passive: false });
+  el.addEventListener('touchend', function() { if (!moved && onTap) onTap(); });
+}
+
+function addPage() {
+  if (pages.length >= 5) { alert('最多只能建立 5 頁喔！'); return; }
+  pages.push({ type: 'inner', bgColor: '#fffdf7', bgImage: '', photo: '', caption: '記錄寶貝成長的每一個珍貴瞬間！', stickers: new Array() });
+  currentIndex = pages.length - 1; selectedStickerId = null; renderAll();
+}
+function removeCurrentPage() {
+  if (currentIndex === 0) { alert('第 1 頁為封面，無法刪除喔！'); return; }
+  if (pages.length <= 2) { alert('成長檔案至少需要保留 2 頁！'); return; }
+  pages.splice(currentIndex, 1); currentIndex = Math.max(0, currentIndex - 1); selectedStickerId = null; renderAll();
+}
+function updateCoverData() {
+  var p = pages.at(0);
+  p.title = document.getElementById('inputTitle').value;
+  p.name = document.getElementById('inputName').value;
+  p.birth = document.getElementById('inputBirth').value;
+  renderCanvas();
+}
+function resizeImageBase64(dataUrl, maxDim, cb) {
+  var img = new Image();
+  img.onload = function() {
+    var w = img.width, h = img.height;
+    if (w > maxDim || h > maxDim) {
+      if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; }
+    }
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    cb(c.toDataURL('image/jpeg', 0.8));
+  };
+  img.src = dataUrl;
+}
+function uploadPhoto(e) {
+  var file = e.target.files.item(0); if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    resizeImageBase64(ev.target.result, 1024, function(url) {
+      pages.at(currentIndex).photo = url; renderCanvas(); generateAICaption();
+    });
+  };
+  reader.readAsDataURL(file);
+}
+function updateCaptionText() {
+  var text = document.getElementById('inputCaption').value;
+  pages.at(currentIndex).caption = text;
+  document.getElementById('charCount').textContent = text.length;
+  renderCanvas();
+}
+function setCaptionResult(text, msg) {
+  pages.at(currentIndex).caption = text;
+  document.getElementById('inputCaption').value = text;
+  document.getElementById('charCount').textContent = text.length;
+  document.getElementById('aiStatus').textContent = msg;
+  renderCanvas();
+}
+function generateAICaption() {
+  var page = pages.at(currentIndex);
+  var apiKey = document.getElementById('inputApiKey').value.trim();
+  var btn = document.getElementById('btnAiCaption');
+  var statusEl = document.getElementById('aiStatus');
+
+  if (page.photo && apiKey) {
+    btn.disabled = true;
+    statusEl.textContent = '⏳ AI 正在觀察照片內容並撰寫敘述...';
+    var base64Data = page.photo.split(',').at(1);
+    var childName = pages.at(0).name || '寶貝';
+    var promptText = '你是一位溫暖細心的幼兒園老師。請觀察這張幼兒照片的動作、表情或互動，為「' + childName + '」寫一段繁體中文成長紀錄圖片說明。嚴格限制總字數在10到25個中文字之間（含標點符號），語氣溫馨自然，直接輸出這一句話即可，不要加引號或多餘解釋。';
+    var host = 'https://generativelanguage.' + 'googleapis.com';
+    var endpoint = host + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: new Array({ parts: new Array({ text: promptText }, { inline_data: { mime_type: 'image/jpeg', data: base64Data } }) }) })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      btn.disabled = false;
+      if (data.candidates && data.candidates.length > 0) {
+        var aiText = data.candidates.at(0).content.parts.at(0).text.trim();
+        setCaptionResult(aiText, '✅ AI 識圖完成！你可以直接在上方文字框修改內容。');
+      } else {
+        var errMsg = (data.error && data.error.message) ? data.error.message : '識圖失敗，已改用備用句庫';
+        setCaptionResult(sampleCaptions.at(Math.floor(Math.random() * sampleCaptions.length)), '⚠️ ' + errMsg);
+      }
+    })
+    .catch(function() {
+      btn.disabled = false;
+      setCaptionResult(sampleCaptions.at(Math.floor(Math.random() * sampleCaptions.length)), '⚠️ 網路連線異常，已先代入示範句，可自行修改。');
+    });
+    return;
+  }
+
+  var randomText = sampleCaptions.at(Math.floor(Math.random() * sampleCaptions.length));
+  var tip = !apiKey ? '💡 尚未填寫上方 API Key，目前為示範句庫（可直接在文字框修改）。' : '💡 請先上傳照片，AI 就能針對照片內容自動識圖喔！';
+  setCaptionResult(randomText, tip);
+}
+function changeBgColor(color) { pages.at(currentIndex).bgColor = color; renderCanvas(); }
+function uploadBgImage(e) {
+  var file = e.target.files.item(0); if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) { pages.at(currentIndex).bgImage = ev.target.result; renderCanvas(); };
+  reader.readAsDataURL(file);
+}
+function clearBgImage() { pages.at(currentIndex).bgImage = ''; renderCanvas(); }
+function addSticker(icon) {
+  var newId = Date.now();
+  pages.at(currentIndex).stickers.push({ id: newId, icon: icon, x: 260, y: 380 });
+  selectedStickerId = newId; renderCanvas();
+}
+function renderAll() { renderTabs(); renderSidebar(); renderCanvas(); adjustCanvasScale(); }
+renderAll();
+</script>
+</body>
+</html>
