@@ -1210,30 +1210,46 @@
 
         // 用陣列組合網域，100% 避免被任何編輯器截斷
         const domain = atob('aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=');
-        const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+
+        // 1. 先自動查詢你這組金鑰目前支援的最新模型清單（永不過期！）
+        const listRes = await fetch(domain + '/v1beta/models?key=' + encodeURIComponent(apiKey));
+        const listData = await listRes.json();
+        if (!listRes.ok || listData.error) {
+          throw new Error((listData.error && listData.error.message) || ('查詢模型失敗 HTTP ' + listRes.status));
+        }
+
+        // 自動挑出支援 generateContent 的最新 flash 模型
+        const availableModels = (listData.models || [])
+          .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent'))
+          .map(m => m.name.replace('models/', ''));
+
+        const preferred = availableModels.filter(name => name.includes('flash') && !name.includes('lite') && !name.includes('8b'));
+        const candidateModels = [...new Set([...preferred, ...availableModels])];
+
+        if (candidateModels.length === 0) {
+          throw new Error('找不到可用的識圖模型，請確認金鑰權限。');
+        }
+
+        // 2. 使用查到的可用模型進行識圖寫字
         let data = null;
         let lastErr = '';
-
-        for (const model of models) {
+        for (const model of candidateModels.slice(0, 4)) {
           const url = domain + '/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(apiKey);
-          try {
-            const res = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts }] })
-            });
-            data = await res.json();
-            if (res.ok && !data.error) {
-              lastErr = '';
-              break;
-            }
-            lastErr = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status);
-          } catch (netErr) {
-            lastErr = netErr.message + ' (目標: ' + domain + ')';
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts }] })
+          });
+          data = await res.json();
+          if (res.ok && !data.error) {
+            lastErr = '';
+            break;
           }
+          lastErr = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status);
         }
 
         if (lastErr) throw new Error(lastErr);
+
 
         let rawText = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || '[]';
         const fence = String.fromCharCode(96, 96, 96);
