@@ -24,8 +24,9 @@ input[type="file"] { font-size: 16px; padding: 6px 0; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 button {
   padding: 11px 14px; border: none; border-radius: 10px; cursor: pointer;
-  font-size: 16px; font-weight: 700; flex: 1; min-height: 46px;
+  font-size: 16px; font-weight: 700; flex: 1; min-height: 46px; touch-action: manipulation;
 }
+button:active { transform: scale(0.97); }
 button:disabled { opacity: 0.55; }
 .btn-blue { background: #2563eb; color: #fff; }
 .btn-green { background: #059669; color: #fff; }
@@ -91,8 +92,6 @@ button:disabled { opacity: 0.55; }
 .status-msg { font-size: 15px; color: #6d28d9; font-weight: 700; }
 details { background: #f1f5f9; padding: 10px 12px; border-radius: 10px; font-size: 15px; }
 summary { font-weight: 700; cursor: pointer; color: #475569; }
-
-/* 整本預覽彈窗 */
 .preview-modal {
   display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88);
   z-index: 9999; flex-direction: column; align-items: center; overflow-y: auto; padding: 20px 12px 60px; gap: 20px;
@@ -105,7 +104,6 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
 .preview-card .page-canvas { transform-origin: top left !important; }
 .preview-card .draggable { border: none !important; }
 #printContainer { display: none; }
-
 @media print {
   @page { size: A4 portrait; margin: 0; }
   body { background: #fff !important; display: block !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -129,8 +127,8 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
   <div class="step-box">
     <div class="step-title">第 1 步：選擇頁面（2～5 頁）</div>
     <div class="row">
-      <button class="btn-blue" onclick="addPage()">＋ 多加一頁</button>
-      <button class="btn-red" onclick="removeCurrentPage()">刪除這頁</button>
+      <button type="button" class="btn-blue" onclick="addPage()">＋ 多加一頁</button>
+      <button type="button" class="btn-red" onclick="removeCurrentPage()">刪除這頁</button>
     </div>
     <div class="tip">目前共有 <strong><span id="totalPagesText">3</span> 頁</strong>（最多 5 頁）</div>
   </div>
@@ -141,8 +139,8 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
       <input type="text" id="inputTitle" value="成長檔案" oninput="updateCoverData()" />
     </label>
     <div class="row">
-      <button class="btn-gray" onclick="resizeCoverText('title', -6)">➖ 標題變小</button>
-      <button class="btn-gray" onclick="resizeCoverText('title', 6)">➕ 標題變大</button>
+      <button type="button" class="btn-gray" onclick="resizeCoverText('title', -6)">➖ 標題變小</button>
+      <button type="button" class="btn-gray" onclick="resizeCoverText('title', 6)">➕ 標題變大</button>
     </div>
 
     <label>小朋友姓名
@@ -152,10 +150,10 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
       <input type="date" id="inputBirth" value="2023-05-12" oninput="updateCoverData()" />
     </label>
     <div class="row">
-      <button class="btn-gray" onclick="resizeCoverText('info', -3)">➖ 姓名生日變小</button>
-      <button class="btn-gray" onclick="resizeCoverText('info', 3)">➕ 姓名生日變大</button>
+      <button type="button" class="btn-gray" onclick="resizeCoverText('info', -3)">➖ 姓名生日變小</button>
+      <button type="button" class="btn-gray" onclick="resizeCoverText('info', 3)">➕ 姓名生日變大</button>
     </div>
-    <div class="tip">👆 用手指按住右邊（或下方）紙張上的「姓名」或「出生日期」，就能自由移動位置。</div>
+    <div class="tip">👆 用手指按住紙張上的「姓名」或「出生日期」，就能自由移動位置。</div>
   </div>
 
   <div class="step-box" id="innerSettings" style="display:none;">
@@ -167,8 +165,13 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
     <div class="tip" id="photoDimText">尚未選取照片</div>
 
     <div class="row">
-      <button class="btn-gray" onclick="resizePhoto(-35)">➖ 照片縮小</button>
-      <button class="btn-gray" onclick="resizePhoto(35)">➕ 照片放大</button>
+      <button type="button" class="btn-gray" onclick="resizePhoto(-35)">➖ 照片縮小</button>
+      <button type="button" class="btn-gray" onclick="resizePhoto(35)">➕ 照片放大</button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn-gray" onclick="rotatePhoto(-3)">↺ 左傾一點</button>
+      <button type="button" class="btn-gray" onclick="rotatePhoto(0)">回正 0°</button>
+      <button type="button" class="btn-gray" onclick="rotatePhoto(3)">↻ 右傾一點</button>
     </div>
 
     <label>照片說明文字（AI 寫完可自己改）
@@ -176,12 +179,11 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
     </label>
     <div class="row">
       <span class="tip" style="flex:none;">字數：<strong id="charCount">0</strong> 字</span>
-      <button class="btn-purple" id="btnAiCaption" onclick="generateAICaption()">✨ AI 幫我寫說明</button>
+      <button type="button" class="btn-purple" id="btnAiCaption" onclick="generateAICaption()">✨ AI 幫我寫說明</button>
     </div>
     <div class="status-msg" id="aiStatus"></div>
     <div class="tip">👆 紙張上的「照片」和「文字框」都可以用手指按住自由移動擺放！</div>
   </div>
-
   <div class="step-box">
     <div class="step-title">第 3 步：換紙張背景（每頁可不同）</div>
     <label>選擇背景顏色
@@ -190,20 +192,20 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
     <label>或選一張背景圖片
       <input type="file" id="inputBgImage" accept="image/*" onchange="uploadBgImage(event)" />
     </label>
-    <button class="btn-gray" onclick="clearBgImage()">清除背景圖片</button>
+    <button type="button" class="btn-gray" onclick="clearBgImage()">清除背景圖片</button>
   </div>
 
   <div class="step-box">
     <div class="step-title">第 4 步：加可愛小圖案</div>
     <div class="sticker-grid">
-      <button class="sticker-btn" onclick="addSticker('⭐')">⭐</button>
-      <button class="sticker-btn" onclick="addSticker('❤️')">❤️</button>
-      <button class="sticker-btn" onclick="addSticker('🌈')">🌈</button>
-      <button class="sticker-btn" onclick="addSticker('🦖')">🦖</button>
-      <button class="sticker-btn" onclick="addSticker('☁️')">☁️</button>
-      <button class="sticker-btn" onclick="addSticker('🌸')">🌸</button>
-      <button class="sticker-btn" onclick="addSticker('🎈')">🎈</button>
-      <button class="sticker-btn" onclick="addSticker('👑')">👑</button>
+      <button type="button" class="sticker-btn" onclick="addSticker('⭐')">⭐</button>
+      <button type="button" class="sticker-btn" onclick="addSticker('❤️')">❤️</button>
+      <button type="button" class="sticker-btn" onclick="addSticker('🌈')">🌈</button>
+      <button type="button" class="sticker-btn" onclick="addSticker('🦖')">🦖</button>
+      <button type="button" class="sticker-btn" onclick="addSticker('☁️')">☁️</button>
+      <button type="button" class="sticker-btn" onclick="addSticker('🌸')">🌸</button>
+      <button type="button" class="sticker-btn" onclick="addSticker('🎈')">🎈</button>
+      <button type="button" class="sticker-btn" onclick="addSticker('👑')">👑</button>
     </div>
     <div class="tip">點小圖案會加到紙上，可用手指拖曳；<strong>點一下圖案</strong>出現紅色「✕」可刪除。</div>
   </div>
@@ -221,8 +223,8 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
   <div class="topbar">
     <div class="page-tabs" id="pageTabs"></div>
     <div class="row">
-      <button class="btn-amber" onclick="openFullPreview()">👁️ 預覽整本畫面</button>
-      <button class="btn-green" onclick="printAllPages()">🖨️ 匯出整本 PDF</button>
+      <button type="button" class="btn-amber" onclick="openFullPreview()">👁️ 預覽整本畫面</button>
+      <button type="button" class="btn-green" onclick="printAllPages()">🖨️ 匯出整本 PDF</button>
     </div>
   </div>
   <div class="canvas-wrapper" id="canvasWrapper">
@@ -234,8 +236,8 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
   <div class="preview-bar">
     <strong>📖 整本成長檔案預覽（共 <span id="previewCount">0</span> 頁）</strong>
     <div class="row" style="flex:none;">
-      <button class="btn-green" onclick="closeFullPreview(); printAllPages();">🖨️ 直接匯出 PDF</button>
-      <button class="btn-gray" onclick="closeFullPreview()">✕ 關閉預覽</button>
+      <button type="button" class="btn-green" onclick="closeFullPreview(); printAllPages();">🖨️ 直接匯出 PDF</button>
+      <button type="button" class="btn-gray" onclick="closeFullPreview()">✕ 關閉預覽</button>
     </div>
   </div>
   <div id="previewList" style="display:flex; flex-direction:column; gap:20px; align-items:center; width:100%;"></div>
@@ -254,13 +256,13 @@ var pages = new Array(
   },
   {
     type: 'inner', bgColor: '#f0f9ff', bgImage: '',
-    photo: '', origW: 0, origH: 0, photoW: 420, photoPos: { x: 87, y: 75 },
+    photo: '', origW: 0, origH: 0, photoW: 420, photoRot: 0, photoPos: { x: 87, y: 75 },
     caption: '開心地探索新玩具，臉上掛著滿滿的笑容！', captionPos: { x: 57, y: 540 },
     stickers: new Array({ id: 3, icon: '⭐', x: 55, y: 55 })
   },
   {
     type: 'inner', bgColor: '#fdf2f8', bgImage: '',
-    photo: '', origW: 0, origH: 0, photoW: 420, photoPos: { x: 87, y: 75 },
+    photo: '', origW: 0, origH: 0, photoW: 420, photoRot: 0, photoPos: { x: 87, y: 75 },
     caption: '今天和好朋友一起玩積木，專注的模樣好可愛。', captionPos: { x: 57, y: 540 },
     stickers: new Array({ id: 4, icon: '🎈', x: 480, y: 60 })
   }
@@ -274,6 +276,7 @@ function saveApiKey(val) { localStorage.setItem('gemini_api_key', val.trim()); }
 function adjustCanvasScale() {
   var wrapper = document.getElementById('canvasWrapper');
   var canvas = document.getElementById('canvas');
+  if (!wrapper || !canvas) return;
   currentScale = wrapper.clientWidth < 595 ? wrapper.clientWidth / 595 : 1;
   canvas.style.transform = 'scale(' + currentScale + ')';
   wrapper.style.height = (842 * currentScale) + 'px';
@@ -285,6 +288,7 @@ function renderTabs() {
   tabs.innerHTML = '';
   pages.forEach(function(p, idx) {
     var btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'tab-btn' + (idx === currentIndex ? ' active' : '');
     btn.textContent = idx === 0 ? '第 1 頁（封面）' : '第 ' + (idx + 1) + ' 頁';
     btn.onclick = function() { currentIndex = idx; selectedStickerId = null; document.getElementById('aiStatus').textContent = ''; renderAll(); };
@@ -315,7 +319,7 @@ function renderSidebar() {
     if (page.photo) {
       thumb.src = page.photo;
       thumb.style.display = 'block';
-      dimText.textContent = '原始大小：' + page.origW + ' × ' + page.origH + ' 像素（目前寬度 ' + page.photoW + '）';
+      dimText.textContent = '原始大小：' + page.origW + ' × ' + page.origH + ' 像素（寬度 ' + page.photoW + ' / 角度 ' + (page.photoRot || 0) + '°）';
     } else {
       thumb.style.display = 'none';
       dimText.textContent = '尚未選取照片';
@@ -368,6 +372,7 @@ function buildPageDOM(page, pageIdx, interactive) {
     photoEl.style.width = page.photoW + 'px';
     photoEl.style.left = page.photoPos.x + 'px';
     photoEl.style.top = page.photoPos.y + 'px';
+    photoEl.style.transform = 'rotate(' + (page.photoRot || 0) + 'deg)';
     if (page.photo) {
       var img = document.createElement('img');
       img.src = page.photo;
@@ -413,7 +418,6 @@ function buildPageDOM(page, pageIdx, interactive) {
 
   return box;
 }
-
 function renderCanvas() {
   var wrapper = document.getElementById('canvasWrapper');
   wrapper.innerHTML = '';
@@ -450,7 +454,7 @@ function addPage() {
   if (pages.length >= 5) { alert('最多只能建立 5 頁喔！'); return; }
   pages.push({
     type: 'inner', bgColor: '#fffdf7', bgImage: '',
-    photo: '', origW: 0, origH: 0, photoW: 420, photoPos: { x: 87, y: 75 },
+    photo: '', origW: 0, origH: 0, photoW: 420, photoRot: 0, photoPos: { x: 87, y: 75 },
     caption: '記錄寶貝成長的每一個珍貴瞬間！', captionPos: { x: 57, y: 540 },
     stickers: new Array()
   });
@@ -479,11 +483,17 @@ function resizeCoverText(target, delta) {
 }
 function resizePhoto(delta) {
   var p = pages.at(currentIndex);
-  p.photoW = Math.max(180, Math.min(560, p.photoW + delta));
+  p.photoW = Math.max(180, Math.min(560, (p.photoW || 420) + delta));
   renderSidebar();
   renderCanvas();
 }
-
+function rotatePhoto(delta) {
+  var p = pages.at(currentIndex);
+  if (!p.photo) { alert('請先選取照片再調整角度喔！'); return; }
+  p.photoRot = delta === 0 ? 0 : Math.max(-45, Math.min(45, (p.photoRot || 0) + delta));
+  renderSidebar();
+  renderCanvas();
+}
 function processUploadedImage(dataUrl, maxDim, cb) {
   var img = new Image();
   img.onload = function() {
@@ -508,6 +518,7 @@ function uploadPhoto(e) {
       p.origW = ow;
       p.origH = oh;
       p.photoW = ow >= oh ? 440 : 340;
+      p.photoRot = 0;
       renderSidebar();
       renderCanvas();
       generateAICaption();
