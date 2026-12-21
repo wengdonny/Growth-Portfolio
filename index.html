@@ -1,667 +1,1308 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>幼兒成長檔案（簡易大字版）</title>
-<style>
-* { box-sizing: border-box; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; -webkit-tap-highlight-color: transparent; }
-body { margin: 0; background: #f1f5f9; color: #1e293b; font-size: 18px; display: flex; flex-direction: column; min-height: 100vh; }
-@media (min-width: 960px) {
-  body { flex-direction: row; height: 100vh; overflow: hidden; }
-  .sidebar { width: 400px; height: 100vh; overflow-y: auto; border-right: 2px solid #cbd5e1; border-bottom: none; }
-  .workspace { flex: 1; height: 100vh; overflow-y: auto; }
-}
-.sidebar { width: 100%; background: #fff; border-bottom: 2px solid #cbd5e1; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
-.sidebar h2 { margin: 0; font-size: 22px; color: #1e40af; }
-.step-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.step-title { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; }
-label { font-size: 16px; font-weight: 700; color: #334155; display: flex; flex-direction: column; gap: 6px; }
-input[type="text"], input[type="password"], input[type="date"], textarea {
-  padding: 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 18px; width: 100%; max-width: 100%; display: block; background: #fff;
-}
-input[type="file"] { font-size: 16px; padding: 6px 0; }
-.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-button {
-  padding: 11px 14px; border: none; border-radius: 10px; cursor: pointer;
-  font-size: 16px; font-weight: 700; flex: 1; min-height: 46px; touch-action: manipulation;
-}
-button:active { transform: scale(0.97); }
-button:disabled { opacity: 0.55; }
-.btn-blue { background: #2563eb; color: #fff; }
-.btn-green { background: #059669; color: #fff; }
-.btn-amber { background: #d97706; color: #fff; }
-.btn-purple { background: #7c3aed; color: #fff; }
-.btn-gray { background: #e2e8f0; color: #1e293b; }
-.btn-red { background: #fee2e2; color: #b91c1c; }
-.thumb-preview { width: 100%; max-height: 160px; object-fit: contain; border-radius: 8px; border: 2px solid #cbd5e1; background: #fff; display: none; }
-.sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.sticker-btn { font-size: 28px; background: #fff; border: 2px solid #cbd5e1; padding: 8px; border-radius: 10px; min-height: 52px; }
-.workspace { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 16px; }
-.topbar {
-  width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 12px;
-  background: #fff; padding: 14px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-.page-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.tab-btn { background: #e2e8f0; color: #334155; padding: 10px 14px; font-size: 16px; flex: none; }
-.tab-btn.active { background: #2563eb; color: #fff; }
-.canvas-wrapper { width: 100%; display: flex; justify-content: center; overflow: hidden; }
-.page-canvas {
-  width: 595px; height: 842px; background-color: #fffdf7;
-  background-size: cover; background-position: center;
-  border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.14);
-  position: relative; overflow: hidden; flex-shrink: 0;
-  border: 2px solid #cbd5e1; transform-origin: top center;
-}
-.cover-title {
-  position: absolute; top: 75px; left: 50%; transform: translateX(-50%);
-  font-weight: 900; letter-spacing: 6px; color: #1e3a8a;
-  text-shadow: 2px 2px 0px rgba(255,255,255,0.9); white-space: nowrap; user-select: none;
-}
-.draggable {
-  position: absolute; cursor: move; user-select: none; touch-action: none;
-  border: 2.5px dashed rgba(37,99,235,0.55); border-radius: 10px;
-}
-.info-box {
-  background: rgba(255, 255, 255, 0.92); padding: 10px 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1); font-weight: 800; color: #1e293b; white-space: nowrap;
-}
-.photo-box {
-  background: #fff; padding: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-  display: flex; align-items: center; justify-content: center; overflow: hidden;
-}
-.photo-box img { width: 100%; height: auto; display: block; pointer-events: none; border-radius: 6px; }
-.photo-empty { width: 420px; height: 300px; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 20px; font-weight: 700; text-align: center; }
-.caption-box {
-  width: 480px; background: rgba(255,255,255,0.94); padding: 16px 20px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08); font-size: 21px; line-height: 1.6;
-  color: #0f172a; text-align: center; font-weight: 600;
-}
-.page-badge {
-  position: absolute; top: 20px; right: 24px; background: rgba(255,255,255,0.88);
-  padding: 5px 14px; border-radius: 20px; font-size: 14px; color: #475569; font-weight: 700;
-}
-.sticker-item { font-size: 52px; line-height: 1; padding: 4px; border-color: transparent; }
-.sticker-item.selected { border-color: #ef4444; background: rgba(255,255,255,0.5); }
-.del-badge {
-  position: absolute; top: -14px; right: -14px; width: 32px; height: 32px; border-radius: 50%;
-  background: #ef4444; color: #fff; font-size: 18px; font-weight: bold;
-  display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.3); cursor: pointer;
-}
-.tip { font-size: 14px; color: #475569; line-height: 1.5; }
-.status-msg { font-size: 15px; color: #6d28d9; font-weight: 700; }
-details { background: #f1f5f9; padding: 10px 12px; border-radius: 10px; font-size: 15px; }
-summary { font-weight: 700; cursor: pointer; color: #475569; }
-.preview-modal {
-  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88);
-  z-index: 9999; flex-direction: column; align-items: center; overflow-y: auto; padding: 20px 12px 60px; gap: 20px;
-}
-.preview-bar {
-  position: sticky; top: 0; z-index: 10; width: 100%; max-width: 640px;
-  background: #fff; padding: 12px 16px; border-radius: 12px; display: flex; gap: 10px; justify-content: space-between; align-items: center;
-}
-.preview-card { background: #fff; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.preview-card .page-canvas { transform-origin: top left !important; }
-.preview-card .draggable { border: none !important; }
-#printContainer { display: none; }
-@media print {
-  @page { size: A4 portrait; margin: 5mm; }
-  html, body {
-    margin: 0 !important; padding: 0 !important;
-    background: #fff !important; display: block !important;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  .sidebar, .workspace, .preview-modal { display: none !important; }
-  #printContainer { display: block !important; margin: 0; padding: 0; }
-  .print-page {
-    width: 100%; height: 98vh; max-height: 275mm;
-    position: relative; overflow: hidden;
-    display: flex; justify-content: center; align-items: flex-start;
-    page-break-after: always; break-after: page;
-    page-break-inside: avoid; break-inside: avoid;
-  }
-  .print-page:last-child { page-break-after: auto; break-after: auto; }
-  .print-inner {
-    width: 595px; height: 842px;
-    transform: scale(1.22); transform-origin: top center;
-    position: relative; flex-shrink: 0;
-  }
-  .print-page .draggable { border: none !important; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>寶貝在保母家的成長紀錄</title>
+  <script>
+    (function() {
+      var cdn = "https://cloudflare.com";
+      document.write('<script src="' + cdn + 'html2canvas/1.4.1/html2canvas.min.js"><\/script>');
+      document.write('<script src="' + cdn + 'jspdf/2.5.1/jspdf.umd.min.js"><\/script>');
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-app: #fdf8f2;
+      --primary: #ff8a65;
+      --primary-dark: #e66a45;
+      --blue: #4a90e2;
+      --green: #43a047;
+      --text-main: #333333;
+      --card-bg: #ffffff;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      padding-bottom: 40px;
+    }
+
+    /* 頂部標題與隱藏設定齒輪 */
+    header {
+      background: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #d85a32;
+      font-weight: 800;
+    }
+    .gear-btn {
+      background: #f0f0f0;
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* 頁籤切換區 */
+    .page-tabs-wrap {
+      padding: 12px 12px 4px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .page-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .tab-btn {
+      height: 48px;
+      border: 2px solid #e0d6cc;
+      background: #fff;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(255,138,101,0.35);
+    }
+    .page-manage-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .mini-btn {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 14px;
+      color: #555;
+      cursor: pointer;
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 12px;
+    }
+
+    /* 控制區塊卡片 */
+    .panel {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .panel-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 10px 0;
+      color: #444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 1~6張大按鈕列 */
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .count-btn {
+      height: 48px;
+      border: 2px solid #ffd5c2;
+      background: #fff9f6;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #d85a32;
+      cursor: pointer;
+      padding: 0;
+    }
+    .count-btn.active {
+      background: #ff7043;
+      border-color: #ff7043;
+      color: #fff;
+    }
+
+    /* A4 預覽區外框（等比例縮放適應手機） */
+    .a4-viewport {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 14px;
+    }
+    .a4-sheet {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 210 / 297;
+      background-color: #fffdf7;
+      border-radius: 8px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.14);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.25s;
+    }
+
+    /* A4 頂部標題列 */
+    .a4-header {
+      text-align: center;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .a4-title-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #4a3b32;
+      outline: none;
+      border-bottom: 1px dashed rgba(0,0,0,0.15);
+      padding-bottom: 4px;
+    }
+    .a4-sub-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 13px;
+      color: #7a6a5e;
+      outline: none;
+      margin-top: 3px;
+    }
+
+    /* A4 照片網格區 */
+    .photo-grid {
+      flex: 1;
+      display: grid;
+      gap: 10px;
+      min-height: 0;
+      width: 100%;
+    }
+    /* 1張 */
+    .photo-grid[data-count="1"] {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+    }
+    /* 2張（上下雙拼） */
+    .photo-grid[data-count="2"] {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    /* 3張（上1大下2小） */
+    .photo-grid[data-count="3"] {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1.25fr 1fr;
+    }
+    .photo-grid[data-count="3"] .photo-card:first-child {
+      grid-column: 1 / 3;
+    }
+    /* 4張（2x2四宮格） */
+    .photo-grid[data-count="4"] {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    /* 5張（上2大下3小，利用6欄網格達成完美對稱） */
+    .photo-grid[data-count="5"] {
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: 1.15fr 1fr;
+    }
+    .photo-grid[data-count="5"] .photo-card:nth-child(1) { grid-column: 1 / 4; }
+    .photo-grid[data-count="5"] .photo-card:nth-child(2) { grid-column: 4 / 7; }
+    .photo-grid[data-count="5"] .photo-card:nth-child(3) { grid-column: 1 / 3; }
+    .photo-grid[data-count="5"] .photo-card:nth-child(4) { grid-column: 3 / 5; }
+    .photo-grid[data-count="5"] .photo-card:nth-child(5) { grid-column: 5 / 7; }
+    /* 6張（3x2六宮格） */
+    .photo-grid[data-count="6"] {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+    }
+
+    /* 單張圖文卡片（照片＋下方文字，嚴格鎖定寬度不溢出） */
+    .photo-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      border: 2px solid #f0e4d7;
+      transition: border-color 0.2s;
+    }
+    .photo-card.selected {
+      border-color: #ff7043;
+      box-shadow: 0 0 0 2px rgba(255,112,67,0.25);
+    }
+
+    /* 照片可視框 */
+    .photo-frame {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      background: #f5f2ee;
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    /* 跟著照片一起移動與縮放的圖層 */
+    .photo-transform-layer {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 100%;
+      transform-origin: center center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .photo-transform-layer img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    /* 緊貼在照片右下角的「⤡ 拉大小」手把（跟著照片一起動） */
+    .zoom-handle {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: #ff5722;
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+      cursor: nwse-resize;
+      z-index: 25;
+      touch-action: none;
+      white-space: nowrap;
+    }
+
+    /* 更換照片大按鈕（固定在卡片右上角，方便隨時重挑） */
+    .change-photo-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      border: 1.5px solid #fff;
+      border-radius: 16px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 30;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+    }
+    /* 每張照片下方的專屬文字說明（寬度100%鎖定，強制自動換行） */
+    .caption-box {
+      width: 100%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .caption-input {
+      width: 100%;
+      border: none;
+      background: rgba(255,248,240,0.7);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1.35;
+      color: #3e3229;
+      resize: none;
+      outline: none;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      display: block;
+    }
+    .photo-grid[data-count="1"] .caption-input,
+    .photo-grid[data-count="2"] .caption-input {
+      font-size: 14px;
+      rows: 2;
+    }
+    .photo-grid[data-count="5"] .caption-input,
+    .photo-grid[data-count="6"] .caption-input {
+      font-size: 11px;
+      padding: 3px 4px;
+    }
+    /* 1,200種邊框造型樣式（框型變化） */
+    .frame-style-polaroid .photo-card {
+      background: #fff;
+      padding: 8px 8px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .frame-style-dashed .photo-card {
+      border-style: dashed;
+      border-width: 3px;
+    }
+    .frame-style-double .photo-card {
+      border-style: double;
+      border-width: 5px;
+    }
+    .frame-style-round .photo-frame {
+      border-radius: 22px;
+    }
+    .frame-style-circle .photo-frame {
+      border-radius: 50%;
+      aspect-ratio: 1 / 1;
+      max-height: 100%;
+      margin: 0 auto;
+    }
+    .frame-style-stamp .photo-card {
+      border-style: dotted;
+      border-width: 4px;
+      border-radius: 4px;
+    }
+
+    /* 加大版可愛貼紙效果（自帶白色貼紙外框） */
+    .corner-deco {
+      position: absolute;
+      font-size: 22px;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 0 2px #fff) drop-shadow(0 2px 3px rgba(0,0,0,0.18));
+    }
+    .corner-tl { top: -4px; left: -4px; transform: rotate(-12deg); }
+    .corner-br { bottom: -4px; right: -4px; transform: rotate(12deg); }
+
+    /* 封面專屬大版面 */
+    .cover-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 12px 6px;
+    }
+    /* 修正封面照片框大小，確保「⤡ 拉大小」手把與底部文字框完整顯示 */
+    .cover-photo-wrap {
+      width: 68%;
+      aspect-ratio: 1 / 1;
+      max-height: 48%;
+      margin: 4px auto;
+    }
+    .cover-info-box {
+      width: 90%;
+      background: rgba(255,255,255,0.85);
+      border-radius: 14px;
+      padding: 12px;
+      border: 2px dashed #f0c9b5;
+    }
+    .cover-info-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #4a3b32;
+      margin: 4px 0;
+      outline: none;
+    }
+
+    /* 操作大按鈕群 */
+    .big-btn {
+      width: 100%;
+      height: 54px;
+      border: none;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .big-btn:active { transform: scale(0.98); }
+    .btn-random { background: linear-gradient(135deg, #ab47bc, #8e24aa); }
+    .btn-ai { background: linear-gradient(135deg, #ff8a65, #f4511e); }
+    .btn-pdf { background: linear-gradient(135deg, #43a047, #2e7d32); }
+    .btn-reset {
+      background: #f5f5f5;
+      color: #555;
+      border: 1px solid #ddd;
+      height: 40px;
+      font-size: 15px;
+      box-shadow: none;
+      margin-bottom: 0;
+    }
+
+    /* 邊框組合選擇器 */
+    .picker-row {
+      margin-bottom: 10px;
+    }
+    .picker-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #666;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .chip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .chip-btn {
+      flex-shrink: 0;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 20px;
+      border: 2px solid #e0e0e0;
+      background: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      border-color: #ff7043;
+      background: #fff3ee;
+      color: #d85a32;
+    }
+    .color-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #ccc;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .color-dot.active {
+      box-shadow: 0 0 0 3px #ff7043;
+      transform: scale(1.08);
+    }
+
+    /* 彈出設定視窗（AI金鑰） */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .modal-box h3 { margin-top: 0; }
+    .modal-box input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    /* 匯出 PDF 時隱藏操作手把與按鈕 */
+    .exporting .zoom-handle,
+    .exporting .change-photo-badge {
+      display: none !important;
+    }
+    .exporting .photo-card {
+      border-color: var(--frame-border-color, #f0e4d7) !important;
+      box-shadow: none !important;
+    }
+	    /* ====== 原生高清 A4 PDF 匯出專用樣式 ====== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      header, .page-tabs-wrap, .panel, .modal-mask {
+        display: none !important;
+      }
+      .container, .a4-viewport {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+      .a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        max-width: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .zoom-handle, .change-photo-badge {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<aside class="sidebar">
-  <h2>📖 幼兒成長檔案（簡易版）</h2>
 
-  <div class="step-box">
-    <div class="step-title">第 1 步：選擇頁面（2～5 頁）</div>
-    <div class="row">
-      <button type="button" class="btn-blue" onclick="addPage()">＋ 多加一頁</button>
-      <button type="button" class="btn-red" onclick="removeCurrentPage()">刪除這頁</button>
-    </div>
-    <div class="tip">目前共有 <strong><span id="totalPagesText">3</span> 頁</strong>（最多 5 頁）</div>
-  </div>
+  <header>
+    <h1>🧸 寶貝成長檔案製作</h1>
+    <button class="gear-btn" onclick="openSettings()" title="設定AI金鑰">⚙</button>
+  </header>
 
-  <div class="step-box" id="coverSettings">
-    <div class="step-title">第 2 步：填寫封面文字</div>
-    <label>封面大標題
-      <input type="text" id="inputTitle" value="成長檔案" oninput="updateCoverData()" />
-    </label>
-    <div class="row">
-  <button type="button" class="btn-gray" onclick="resizeCoverText('title', -6)">➖ 標題變小</button>
-  <span id="titleSizeNum" style="font-weight:800; color:#2563eb;">64</span>
-  <button type="button" class="btn-gray" onclick="resizeCoverText('title', 6)">➕ 標題變大</button>
-</div>
-
-    <label>小朋友姓名
-      <input type="text" id="inputName" value="王小明" oninput="updateCoverData()" />
-    </label>
-    <label>出生日期
-      <input type="date" id="inputBirth" value="2023-05-12" oninput="updateCoverData()" />
-    </label>
-    <div class="row">
-  <button type="button" class="btn-gray" onclick="resizeCoverText('info', -3)">➖ 姓名生日變小</button>
-  <span id="infoSizeNum" style="font-weight:800; color:#2563eb;">24</span>
-  <button type="button" class="btn-gray" onclick="resizeCoverText('info', 3)">➕ 姓名生日變大</button>
-</div>
-
-    
-    <div class="tip">👆 用手指按住紙張上的「姓名」或「出生日期」，就能自由移動位置。</div>
-  </div>
-
-  <div class="step-box" id="innerSettings" style="display:none;">
-    <div class="step-title">第 2 步：放照片與說明</div>
-    <label>點下面按鈕選取照片
-      <input type="file" id="inputPhoto" accept="image/*" onchange="uploadPhoto(event)" />
-    </label>
-    <img id="thumbPreview" class="thumb-preview" alt="照片預覽" />
-    <div class="tip" id="photoDimText">尚未選取照片</div>
-
-    <div class="row">
-      <button type="button" class="btn-gray" onclick="resizePhoto(-35)">➖ 照片縮小</button>
-      <button type="button" class="btn-gray" onclick="resizePhoto(35)">➕ 照片放大</button>
-    </div>
-    <div class="row">
-      <button type="button" class="btn-gray" onclick="rotatePhoto(-3)">↺ 左傾一點</button>
-      <button type="button" class="btn-gray" onclick="rotatePhoto(0)">回正 0°</button>
-      <button type="button" class="btn-gray" onclick="rotatePhoto(3)">↻ 右傾一點</button>
-    </div>
-
-    <label>照片說明文字（AI 寫完可自己改）
-      <textarea id="inputCaption" rows="3" maxlength="50" oninput="updateCaptionText()"></textarea>
-    </label>
-    <div class="row">
-      <span class="tip" style="flex:none;">字數：<strong id="charCount">0</strong> 字</span>
-      <button type="button" class="btn-purple" id="btnAiCaption" onclick="generateAICaption()">✨ AI 幫我寫說明</button>
-    </div>
-    <div class="status-msg" id="aiStatus"></div>
-    <div class="tip">👆 紙張上的「照片」和「文字框」都可以用手指按住自由移動擺放！</div>
-  </div>
-  <div class="step-box">
-    <div class="step-title">第 3 步：換紙張背景（每頁可不同）</div>
-    <label>選擇背景顏色
-      <input type="color" id="inputBgColor" value="#fffdf7" onchange="changeBgColor(this.value)" style="width:100%; height:44px; padding:2px;" />
-    </label>
-    <label>或選一張背景圖片
-      <input type="file" id="inputBgImage" accept="image/*" onchange="uploadBgImage(event)" />
-    </label>
-    <button type="button" class="btn-gray" onclick="clearBgImage()">清除背景圖片</button>
-  </div>
-
-  <div class="step-box">
-    <div class="step-title">第 4 步：加可愛小圖案</div>
-    <div class="sticker-grid">
-      <button type="button" class="sticker-btn" onclick="addSticker('⭐')">⭐</button>
-      <button type="button" class="sticker-btn" onclick="addSticker('❤️')">❤️</button>
-      <button type="button" class="sticker-btn" onclick="addSticker('🌈')">🌈</button>
-      <button type="button" class="sticker-btn" onclick="addSticker('🦖')">🦖</button>
-      <button type="button" class="sticker-btn" onclick="addSticker('☁️')">☁️</button>
-      <button type="button" class="sticker-btn" onclick="addSticker('🌸')">🌸</button>
-      <button type="button" class="sticker-btn" onclick="addSticker('🎈')">🎈</button>
-      <button type="button" class="sticker-btn" onclick="addSticker('👑')">👑</button>
-    </div>
-    <div class="tip">點小圖案會加到紙上，可用手指拖曳；<strong>點一下圖案</strong>出現紅色「✕」可刪除。</div>
-  </div>
-
-  <details>
-    <summary>⚙️ 家長／老師設定：AI 識圖金鑰</summary>
-    <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
-      <input type="password" id="inputApiKey" placeholder="貼上 AIza 開頭的金鑰..." onchange="saveApiKey(this.value)" />
-      <div class="tip">設定一次會自動記住，之後長輩上傳照片就會自動看圖寫字。</div>
-    </div>
-  </details>
-</aside>
-
-<main class="workspace">
-  <div class="topbar">
+  <!-- 分頁標籤 -->
+  <div class="page-tabs-wrap">
     <div class="page-tabs" id="pageTabs"></div>
-    <div class="row">
-      <button type="button" class="btn-amber" onclick="openFullPreview()">👁️ 預覽整本畫面</button>
-      <button type="button" class="btn-green" onclick="printAllPages()">🖨️ 匯出整本 PDF</button>
+    <div class="page-manage-row">
+      <button class="mini-btn" onclick="addPage()">＋ 多加一頁</button>
+      <button class="mini-btn" onclick="deleteCurrentPage()">🗑 刪除此頁</button>
     </div>
   </div>
-  <div class="canvas-wrapper" id="canvasWrapper">
-    <div class="page-canvas" id="canvas"></div>
-  </div>
-</main>
 
-<div class="preview-modal" id="previewModal">
-  <div class="preview-bar">
-    <strong>📖 整本成長檔案預覽（共 <span id="previewCount">0</span> 頁）</strong>
-    <div class="row" style="flex:none;">
-      <button type="button" class="btn-green" onclick="closeFullPreview(); printAllPages();">🖨️ 直接匯出 PDF</button>
-      <button type="button" class="btn-gray" onclick="closeFullPreview()">✕ 關閉預覽</button>
+  <div class="container">
+    <!-- 步驟1：自行決定這頁放幾張照片 -->
+    <div class="panel" id="countPanel">
+      <div class="panel-title">
+        <span>1️⃣ 這一頁要放幾張照片？</span>
+        <button class="mini-btn" onclick="resetCurrentZoom()">🪄 一鍵排整齊</button>
+      </div>
+      <div class="count-grid" id="countButtons">
+        <button class="count-btn" data-num="1" onclick="setPhotoCount(1)">1張</button>
+        <button class="count-btn" data-num="2" onclick="setPhotoCount(2)">2張</button>
+        <button class="count-btn" data-num="3" onclick="setPhotoCount(3)">3張</button>
+        <button class="count-btn" data-num="4" onclick="setPhotoCount(4)">4張</button>
+        <button class="count-btn" data-num="5" onclick="setPhotoCount(5)">5張</button>
+        <button class="count-btn" data-num="6" onclick="setPhotoCount(6)">6張</button>
+      </div>
+    </div>
+
+    <!-- A4 即時預覽區 -->
+    <div class="a4-viewport">
+      <div class="a4-sheet" id="a4Sheet">
+        <!-- 動態渲染A4內容 -->
+      </div>
+    </div>
+
+    <!-- 隱藏的圖片上傳元件 -->
+    <input type="file" id="hiddenFileInput" accept="image/*" style="display:none" />
+
+    <!-- 步驟2：AI 幫我寫字與存成 PDF -->
+    <div class="panel">
+      <div class="panel-title"><span>2️⃣ 寫字與完成存檔</span></div>
+      <button class="big-btn btn-ai" id="aiBtn" onclick="generateAICaptions()">✨ AI 看照片幫我寫說明</button>
+      <p style="font-size:14px; color:#666; margin:0 0 12px; text-align:center;">
+        💡 提示：直接點圖片下方的文字框就能修改，也能按鍵盤 🎤 用講的！
+      </p>
+      <button class="big-btn btn-pdf" id="pdfBtn" onclick="exportAllToPDF()">📥 完成並存成 A4 PDF</button>
+    </div>
+
+    <!-- 步驟3：千種可愛邊框與底色搭配 -->
+    <div class="panel">
+      <div class="panel-title"><span>3️⃣ 換可愛邊框與紙張底色</span></div>
+      <button class="big-btn btn-random" onclick="randomizeStyle()">🎲 幫我隨機換一個可愛花樣</button>
+
+      <div class="picker-row">
+        <span class="picker-label">選擇相框造型：</span>
+        <div class="chip-scroll" id="frameStyleList"></div>
+      </div>
+
+      <div class="picker-row">
+        <span class="picker-label">選擇角落小插圖：</span>
+        <div class="chip-scroll" id="decoList"></div>
+      </div>
+
+      <div class="picker-row">
+        <span class="picker-label">選擇紙張與邊框粉彩底色：</span>
+        <div class="chip-scroll" id="colorList"></div>
+      </div>
     </div>
   </div>
-  <div id="previewList" style="display:flex; flex-direction:column; gap:20px; align-items:center; width:100%;"></div>
-</div>
 
-<div id="printContainer"></div>
+  <!-- 設定 AI 金鑰視窗 -->
+  <div class="modal-mask" id="settingsModal">
+    <div class="modal-box">
+      <h3>⚙ 家長／老師設定</h3>
+      <p style="font-size:14px; color:#666;">輸入一次 Gemini API 金鑰後會自動儲存在手機裡，長輩平時不需設定。</p>
+      <input type="password" id="apiKeyInput" placeholder="貼上 AIzaSy 開頭的金鑰..." />
+      <button class="big-btn btn-pdf" style="height:46px; font-size:16px;" onclick="saveSettings()">儲存設定</button>
+      <button class="big-btn btn-reset" onclick="closeSettings()">關閉</button>
+    </div>
+  </div>
+  <script>
+    // ====== 1. 基礎資料與選項（10框型 x 12底色 x 10插圖 = 1,200種組合） ======
+    const FRAME_STYLES = [
+      { id: 'classic', name: '⬜ 經典白框' },
+      { id: 'polaroid', name: '📸 拍立得風' },
+      { id: 'dashed', name: '〰 手作虛線' },
+      { id: 'double', name: '🖼️ 雙層花邊' },
+      { id: 'round', name: '⭕ 圓角相框' },
+      { id: 'circle', name: '🟡 可愛大圓框' },
+      { id: 'stamp', name: '📮 郵票齒孔' }
+    ];
 
-<script>
-var pages = new Array(
-  {
-    type: 'cover', bgColor: '#fff8e7', bgImage: '',
-    title: '成長檔案', titleSize: 64,
-    name: '王小明', birth: '2023-05-12', infoSize: 24,
-    namePos: { x: 185, y: 360 }, birthPos: { x: 155, y: 440 },
-    stickers: new Array({ id: 1, icon: '🌈', x: 70, y: 60 }, { id: 2, icon: '🦖', x: 460, y: 680 })
-  },
-  {
-    type: 'inner', bgColor: '#f0f9ff', bgImage: '',
-    photo: '', origW: 0, origH: 0, photoW: 420, photoRot: 0, photoPos: { x: 87, y: 75 },
-    caption: '開心地探索新玩具，臉上掛著滿滿的笑容！', captionPos: { x: 57, y: 540 },
-    stickers: new Array({ id: 3, icon: '⭐', x: 55, y: 55 })
-  },
-  {
-    type: 'inner', bgColor: '#fdf2f8', bgImage: '',
-    photo: '', origW: 0, origH: 0, photoW: 420, photoRot: 0, photoPos: { x: 87, y: 75 },
-    caption: '今天和好朋友一起玩積木，專注的模樣好可愛。', captionPos: { x: 57, y: 540 },
-    stickers: new Array({ id: 4, icon: '🎈', x: 480, y: 60 })
-  }
-);
-var currentIndex = 0, currentScale = 1, selectedStickerId = null;
-var sampleCaptions = new Array('專注地動手操作教具，展現滿滿的好奇心！', '露出燦爛的笑容，和大家一起享受快樂時光。', '勇敢嘗試新事物，跨出成長的一大步真棒！', '認真聽故事的模樣好可愛，眼神閃閃發亮呢。', '開心地在戶外奔跑探索，充滿無限的活力！', '和好朋友分享玩具，學會合作與溫暖的互動。');
+    // ====== 擴充版：36 種幼兒成長主題貼圖（讓組合邊框直接突破 2,500 種！） ======
+    const DECOS = [
+      '無',
+      // 可愛小動物
+      '🧸', '🐰', '🐻', '🐶', '🐱', '🦁', '🐘', '🐼', '🐥', '🦋', '🐢', '🐳',
+      // 寶寶日常與點心
+      '🍼', '👣', '🎈', '🎁', '🎂', '🍓', '🍎', '🍌', '🍪', '🍦', '🍭',
+      // 溫馨自然與天氣
+      '🌸', '🌻', '🌷', '🍀', '⭐', '🌟', '🌈', '☀️', '☁️', '🌙',
+      // 愛心與慶祝
+      '❤️', '💕', '💖', '👑', '🎀', '🎉', '🎵', '🎨', '🚗', '🚂'
+    ];
 
-document.getElementById('inputApiKey').value = localStorage.getItem('gemini_api_key') || '';
-function saveApiKey(val) { localStorage.setItem('gemini_api_key', val.trim()); }
+    const COLOR_THEMES = [
+      { name: '奶油黃', bg: '#fffdf7', border: '#f5cfa0' },
+      { name: '櫻花粉', bg: '#fff6f8', border: '#f4b6c2' },
+      { name: '天空藍', bg: '#f4faff', border: '#a3d2f7' },
+      { name: '薄荷綠', bg: '#f4fbf7', border: '#a8dec0' },
+      { name: '薰衣草', bg: '#f9f5ff', border: '#cbb5f0' },
+      { name: '蜜桃橘', bg: '#fff7f2', border: '#f7bfa0' },
+      { name: '檸檬黃', bg: '#fefef2', border: '#ebd988' },
+      { name: '奶茶色', bg: '#faf5ef', border: '#d6bfa9' },
+      { name: '雲朵白', bg: '#ffffff', border: '#d0d7de' },
+      { name: '水藍綠', bg: '#f2fbfb', border: '#9cd9d9' }
+    ];
 
-function adjustCanvasScale() {
-  var wrapper = document.getElementById('canvasWrapper');
-  var canvas = document.getElementById('canvas');
-  if (!wrapper || !canvas) return;
-  currentScale = wrapper.clientWidth < 595 ? wrapper.clientWidth / 595 : 1;
-  canvas.style.transform = 'scale(' + currentScale + ')';
-  wrapper.style.height = (842 * currentScale) + 'px';
-}
-window.addEventListener('resize', adjustCanvasScale);
+    // 預設頁面資料（封面 + 第1頁 + 第2頁）
+    let pages = [
+      {
+        isCover: true,
+        tabName: '封面',
+        title: '寶貝的快樂成長檔案',
+        subtitle: '2026年 11月－12月 托育生活紀錄',
+        babyName: '寶貝小名：小糰子',
+        nannyName: '保母媽咪：林阿姨 家',
+        photo: null,
+        frameStyle: 'circle',
+        deco: '🧸',
+        colorIndex: 0
+      },
+      createNewContentPage('第1頁', 3),
+      createNewContentPage('第2頁', 4)
+    ];
 
-function renderTabs() {
-  var tabs = document.getElementById('pageTabs');
-  tabs.innerHTML = '';
-  pages.forEach(function(p, idx) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'tab-btn' + (idx === currentIndex ? ' active' : '');
-    btn.textContent = idx === 0 ? '第 1 頁（封面）' : '第 ' + (idx + 1) + ' 頁';
-    btn.onclick = function() { currentIndex = idx; selectedStickerId = null; document.getElementById('aiStatus').textContent = ''; renderAll(); };
-    tabs.appendChild(btn);
-  });
-  document.getElementById('totalPagesText').textContent = pages.length;
-}
+    let currentPageIndex = 0;
+    let activeSlotIndex = 0;
 
-function renderSidebar() {
-  var page = pages.at(currentIndex);
-  document.getElementById('inputBgColor').value = page.bgColor;
-  document.getElementById('inputBgImage').value = '';
-  if (page.type === 'cover') {
-    document.getElementById('coverSettings').style.display = 'flex';
-    document.getElementById('innerSettings').style.display = 'none';
-    document.getElementById('inputTitle').value = page.title;
-    document.getElementById('inputName').value = page.name;
-    document.getElementById('inputBirth').value = page.birth;
-  } else {
-    document.getElementById('coverSettings').style.display = 'none';
-    document.getElementById('innerSettings').style.display = 'flex';
-    document.getElementById('inputPhoto').value = '';
-    document.getElementById('inputCaption').value = page.caption;
-    document.getElementById('charCount').textContent = page.caption.length;
-
-    var thumb = document.getElementById('thumbPreview');
-    var dimText = document.getElementById('photoDimText');
-    if (page.photo) {
-      thumb.src = page.photo;
-      thumb.style.display = 'block';
-      dimText.textContent = '原始大小：' + page.origW + ' × ' + page.origH + ' 像素（寬度 ' + page.photoW + ' / 角度 ' + (page.photoRot || 0) + '°）';
-    } else {
-      thumb.style.display = 'none';
-      dimText.textContent = '尚未選取照片';
-    }
-  }
-}
-
-function buildPageDOM(page, pageIdx, interactive) {
-  var box = document.createElement('div');
-  box.className = 'page-canvas';
-  box.style.backgroundColor = page.bgColor;
-  box.style.backgroundImage = page.bgImage ? 'url(' + page.bgImage + ')' : 'none';
-
-  if (interactive) {
-    box.onclick = function(e) { if (e.target === box) { selectedStickerId = null; renderCanvas(); } };
-  }
-
-  if (page.type === 'cover') {
-    var titleEl = document.createElement('div');
-    titleEl.className = 'cover-title';
-    titleEl.style.fontSize = (page.titleSize || 64) + 'px';
-    titleEl.textContent = page.title || '成長檔案';
-    box.appendChild(titleEl);
-
-    var nameEl = document.createElement('div');
-    nameEl.className = 'draggable info-box';
-    nameEl.style.fontSize = (page.infoSize || 24) + 'px';
-    nameEl.style.left = page.namePos.x + 'px';
-    nameEl.style.top = page.namePos.y + 'px';
-    nameEl.textContent = '姓名：' + page.name;
-    if (interactive) makeDraggable(nameEl, function(x, y) { page.namePos = { x: x, y: y }; });
-    box.appendChild(nameEl);
-
-    var birthEl = document.createElement('div');
-    birthEl.className = 'draggable info-box';
-    birthEl.style.fontSize = (page.infoSize || 24) + 'px';
-    birthEl.style.left = page.birthPos.x + 'px';
-    birthEl.style.top = page.birthPos.y + 'px';
-    birthEl.textContent = '出生日期：' + page.birth;
-    if (interactive) makeDraggable(birthEl, function(x, y) { page.birthPos = { x: x, y: y }; });
-    box.appendChild(birthEl);
-  } else {
-    var badge = document.createElement('div');
-    badge.className = 'page-badge';
-    badge.textContent = pages.at(0).name + ' 的成長紀錄 · 第 ' + (pageIdx + 1) + ' 頁';
-    box.appendChild(badge);
-
-    var photoEl = document.createElement('div');
-    photoEl.className = 'draggable photo-box';
-    photoEl.style.width = page.photoW + 'px';
-    photoEl.style.left = page.photoPos.x + 'px';
-    photoEl.style.top = page.photoPos.y + 'px';
-    photoEl.style.transform = 'rotate(' + (page.photoRot || 0) + 'deg)';
-    if (page.photo) {
-      var img = document.createElement('img');
-      img.src = page.photo;
-      photoEl.appendChild(img);
-    } else {
-      photoEl.innerHTML = '<div class="photo-empty">📷 點左方（或上方）選取照片</div>';
-    }
-    if (interactive) makeDraggable(photoEl, function(x, y) { page.photoPos = { x: x, y: y }; });
-    box.appendChild(photoEl);
-
-    var capEl = document.createElement('div');
-    capEl.className = 'draggable caption-box';
-    capEl.style.left = page.captionPos.x + 'px';
-    capEl.style.top = page.captionPos.y + 'px';
-    capEl.textContent = page.caption || '（尚未輸入照片說明）';
-    if (interactive) makeDraggable(capEl, function(x, y) { page.captionPos = { x: x, y: y }; });
-    box.appendChild(capEl);
-  }
-
-  page.stickers.forEach(function(st) {
-    var stEl = document.createElement('div');
-    stEl.className = 'draggable sticker-item' + (interactive && selectedStickerId === st.id ? ' selected' : '');
-    stEl.style.left = st.x + 'px';
-    stEl.style.top = st.y + 'px';
-    stEl.textContent = st.icon;
-    if (interactive && selectedStickerId === st.id) {
-      var delBtn = document.createElement('div');
-      delBtn.className = 'del-badge';
-      delBtn.textContent = '✕';
-      delBtn.onclick = function(e) {
-        e.stopPropagation();
-        page.stickers = page.stickers.filter(function(item) { return item.id !== st.id; });
-        selectedStickerId = null;
-        renderCanvas();
+    function createNewContentPage(name, count = 3) {
+      const slots = Array.from({ length: 6 }, () => ({
+        img: null,
+        caption: '',
+        scale: 1,
+        offsetX: 0,
+        offsetY: 0
+      }));
+      return {
+        isCover: false,
+        tabName: name,
+        title: '在保母家的開心日常',
+        subtitle: '記錄每一個可愛的小進步',
+        count: count,
+        slots: slots,
+        frameStyle: 'polaroid',
+        deco: '🌸',
+        colorIndex: 0
       };
-      stEl.appendChild(delBtn);
     }
-    if (interactive) {
-      makeDraggable(stEl, function(x, y) { st.x = x; st.y = y; }, function() { selectedStickerId = st.id; renderCanvas(); });
-    }
-    box.appendChild(stEl);
-  });
 
-  return box;
-}
-function renderCanvas() {
-  var wrapper = document.getElementById('canvasWrapper');
-  wrapper.innerHTML = '';
-  var dom = buildPageDOM(pages.at(currentIndex), currentIndex, true);
-  dom.id = 'canvas';
-  wrapper.appendChild(dom);
-  adjustCanvasScale();
-}
-
-function makeDraggable(el, onEnd, onTap) {
-  var startX, startY, origX, origY, moved = false;
-  function onStart(cx, cy) { startX = cx; startY = cy; origX = el.offsetLeft; origY = el.offsetTop; moved = false; }
-  function onMove(cx, cy) {
-    var dx = (cx - startX) / currentScale, dy = (cy - startY) / currentScale;
-    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
-    var nx = Math.max(-40, Math.min(540, Math.round(origX + dx)));
-    var ny = Math.max(-20, Math.min(790, Math.round(origY + dy)));
-    el.style.left = nx + 'px'; el.style.top = ny + 'px';
-    onEnd(nx, ny);
-  }
-  el.addEventListener('mousedown', function(e) {
-    if (e.target.classList.contains('del-badge')) return;
-    e.preventDefault(); onStart(e.clientX, e.clientY);
-    function mh(ev) { onMove(ev.clientX, ev.clientY); }
-    function uh() { document.removeEventListener('mousemove', mh); document.removeEventListener('mouseup', uh); if (!moved && onTap) onTap(); }
-    document.addEventListener('mousemove', mh); document.addEventListener('mouseup', uh);
-  });
-  el.addEventListener('touchstart', function(e) { if (!e.target.classList.contains('del-badge') && e.touches.length === 1) { var t = e.touches.item(0); onStart(t.clientX, t.clientY); } }, { passive: true });
-  el.addEventListener('touchmove', function(e) { if (e.touches.length === 1) { e.preventDefault(); var t = e.touches.item(0); onMove(t.clientX, t.clientY); } }, { passive: false });
-  el.addEventListener('touchend', function() { if (!moved && onTap) onTap(); });
-}
-
-function addPage() {
-  if (pages.length >= 5) { alert('最多只能建立 5 頁喔！'); return; }
-  pages.push({
-    type: 'inner', bgColor: '#fffdf7', bgImage: '',
-    photo: '', origW: 0, origH: 0, photoW: 420, photoRot: 0, photoPos: { x: 87, y: 75 },
-    caption: '記錄寶貝成長的每一個珍貴瞬間！', captionPos: { x: 57, y: 540 },
-    stickers: new Array()
-  });
-  currentIndex = pages.length - 1; selectedStickerId = null; renderAll();
-}
-function removeCurrentPage() {
-  if (currentIndex === 0) { alert('第 1 頁是封面，不能刪除喔！'); return; }
-  if (pages.length <= 2) { alert('成長檔案至少要有 2 頁！'); return; }
-  pages.splice(currentIndex, 1); currentIndex = Math.max(0, currentIndex - 1); selectedStickerId = null; renderAll();
-}
-function updateCoverData() {
-  var p = pages.at(0);
-  p.title = document.getElementById('inputTitle').value;
-  p.name = document.getElementById('inputName').value;
-  p.birth = document.getElementById('inputBirth').value;
-  renderCanvas();
-}
-function resizeCoverText(target, delta) {
-  var p = pages.at(0);
-  if (target === 'title') {
-    p.titleSize = Math.max(32, Math.min(96, (p.titleSize || 64) + delta));
-    document.getElementById('titleSizeNum').textContent = p.titleSize;
-  } else {
-    p.infoSize = Math.max(16, Math.min(44, (p.infoSize || 24) + delta));
-    document.getElementById('infoSizeNum').textContent = p.infoSize;
-  }
-  renderCanvas();
-}
-function resizePhoto(delta) {
-  var p = pages.at(currentIndex);
-  p.photoW = Math.max(180, Math.min(560, (p.photoW || 420) + delta));
-  renderSidebar();
-  renderCanvas();
-}
-function rotatePhoto(delta) {
-  var p = pages.at(currentIndex);
-  if (!p.photo) { alert('請先選取照片再調整角度喔！'); return; }
-  p.photoRot = delta === 0 ? 0 : Math.max(-45, Math.min(45, (p.photoRot || 0) + delta));
-  renderSidebar();
-  renderCanvas();
-}
-function processUploadedImage(dataUrl, maxDim, cb) {
-  var img = new Image();
-  img.onload = function() {
-    var ow = img.width, oh = img.height;
-    var w = ow, h = oh;
-    if (w > maxDim || h > maxDim) {
-      if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; }
-    }
-    var c = document.createElement('canvas'); c.width = w; c.height = h;
-    c.getContext('2d').drawImage(img, 0, 0, w, h);
-    cb(c.toDataURL('image/jpeg', 0.85), ow, oh);
-  };
-  img.src = dataUrl;
-}
-function uploadPhoto(e) {
-  var file = e.target.files.item(0); if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(ev) {
-    processUploadedImage(ev.target.result, 1200, function(url, ow, oh) {
-      var p = pages.at(currentIndex);
-      p.photo = url;
-      p.origW = ow;
-      p.origH = oh;
-      p.photoW = ow >= oh ? 440 : 340;
-      p.photoRot = 0;
-      renderSidebar();
-      renderCanvas();
-      generateAICaption();
-    });
-  };
-  reader.readAsDataURL(file);
-}
-function updateCaptionText() {
-  var text = document.getElementById('inputCaption').value;
-  pages.at(currentIndex).caption = text;
-  document.getElementById('charCount').textContent = text.length;
-  renderCanvas();
-}
-function setCaptionResult(text, msg) {
-  pages.at(currentIndex).caption = text;
-  document.getElementById('inputCaption').value = text;
-  document.getElementById('charCount').textContent = text.length;
-  document.getElementById('aiStatus').textContent = msg;
-  renderCanvas();
-}
-function generateAICaption() {
-  var page = pages.at(currentIndex);
-  var apiKey = document.getElementById('inputApiKey').value.trim();
-  var btn = document.getElementById('btnAiCaption');
-  var statusEl = document.getElementById('aiStatus');
-
-  if (page.photo && apiKey) {
-    btn.disabled = true;
-    statusEl.textContent = '⏳ AI 正在看照片寫說明，請稍等...';
-    var base64Data = page.photo.split(',').at(1);
-    var childName = pages.at(0).name || '寶貝';
-    var promptText = '你是一位溫暖細心的幼兒園老師。請觀察這張幼兒照片的動作、表情或互動，為「' + childName + '」寫一段繁體中文成長紀錄圖片說明。嚴格限制總字數在10到25個中文字之間（含標點符號），語氣溫馨自然，直接輸出這一句話即可，不要加引號或多餘解釋。';
-    var host = 'https://generativelanguage.' + 'googleapis.com';
-    var endpoint = host + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(apiKey);
-
-    fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: new Array({ parts: new Array({ text: promptText }, { inline_data: { mime_type: 'image/jpeg', data: base64Data } }) }) })
-    })
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
-      btn.disabled = false;
-      if (data.candidates && data.candidates.length > 0) {
-        var aiText = data.candidates.at(0).content.parts.at(0).text.trim();
-        setCaptionResult(aiText, '✅ AI 寫好了！如果覺得哪裡要改，直接在上面文字框修改就好。');
-      } else {
-        var errMsg = (data.error && data.error.message) ? data.error.message : '識圖失敗，已改用備用句庫';
-        setCaptionResult(sampleCaptions.at(Math.floor(Math.random() * sampleCaptions.length)), '⚠️ ' + errMsg);
+    // 檢查網址是否自帶 ?key=xxx
+    (function initApiKey() {
+      const params = new URLSearchParams(window.location.search);
+      const urlKey = params.get('key');
+      if (urlKey) {
+        localStorage.setItem('gemini_api_key', urlKey);
       }
-    })
-    .catch(function() {
-      btn.disabled = false;
-      setCaptionResult(sampleCaptions.at(Math.floor(Math.random() * sampleCaptions.length)), '⚠️ 網路不穩，已先代入示範句，可自行修改。');
+    })();
+
+    // ====== 2. 渲染介面 ======
+    function renderAll() {
+      renderTabs();
+      renderStylePickers();
+      renderA4Sheet();
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById('pageTabs');
+      wrap.innerHTML = '';
+      pages.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (idx === currentPageIndex ? ' active' : '');
+        btn.textContent = p.tabName;
+        btn.onclick = () => {
+          currentPageIndex = idx;
+          renderAll();
+        };
+        wrap.appendChild(btn);
+      });
+
+      const page = pages[currentPageIndex];
+      const countPanel = document.getElementById('countPanel');
+      if (page.isCover) {
+        countPanel.style.display = 'none';
+      } else {
+        countPanel.style.display = 'block';
+        document.querySelectorAll('.count-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.num) === page.count);
+        });
+      }
+    }
+
+    function renderStylePickers() {
+      const page = pages[currentPageIndex];
+
+      // 框型
+      const frameList = document.getElementById('frameStyleList');
+      frameList.innerHTML = '';
+      FRAME_STYLES.forEach(st => {
+        const btn = document.createElement('button');
+        btn.className = 'chip-btn' + (page.frameStyle === st.id ? ' active' : '');
+        btn.textContent = st.name;
+        btn.onclick = () => {
+          page.frameStyle = st.id;
+          renderAll();
+        };
+        frameList.appendChild(btn);
+      });
+
+      // 角落小插圖
+      const decoList = document.getElementById('decoList');
+      decoList.innerHTML = '';
+      DECOS.forEach(d => {
+        const btn = document.createElement('button');
+        btn.className = 'chip-btn' + (page.deco === d ? ' active' : '');
+        btn.textContent = d === '無' ? '無圖案' : d;
+        btn.onclick = () => {
+          page.deco = d;
+          renderAll();
+        };
+        decoList.appendChild(btn);
+      });
+
+      // 顏色
+      const colorList = document.getElementById('colorList');
+      colorList.innerHTML = '';
+      COLOR_THEMES.forEach((c, idx) => {
+        const dot = document.createElement('div');
+        dot.className = 'color-dot' + (page.colorIndex === idx ? ' active' : '');
+        dot.style.background = c.border;
+        dot.title = c.name;
+        dot.onclick = () => {
+          page.colorIndex = idx;
+          renderAll();
+        };
+        colorList.appendChild(dot);
+      });
+    }
+
+    function renderA4Sheet() {
+      const page = pages[currentPageIndex];
+      const sheet = document.getElementById('a4Sheet');
+      const theme = COLOR_THEMES[page.colorIndex] || COLOR_THEMES[0];
+
+      sheet.style.backgroundColor = theme.bg;
+      sheet.style.setProperty('--frame-border-color', theme.border);
+      sheet.className = `a4-sheet frame-style-${page.frameStyle}`;
+
+      if (page.isCover) {
+        const p = page.photo || { img: null, scale: 1, offsetX: 0, offsetY: 0 };
+        sheet.innerHTML = `
+          <div class="cover-layout">
+            <div class="a4-header" style="width:100%;">
+              <input class="a4-title-input" style="font-size:24px;" value="${escapeHtml(page.title)}" oninput="pages[${currentPageIndex}].title = this.value" />
+              <input class="a4-sub-input" style="font-size:15px;" value="${escapeHtml(page.subtitle)}" oninput="pages[${currentPageIndex}].subtitle = this.value" />
+            </div>
+            <div class="cover-photo-wrap">
+              ${buildPhotoCardHTML(0, p, '', theme.border, page.deco, true)}
+            </div>
+            <div class="cover-info-box" style="border-color:${theme.border};">
+              <input value="${escapeHtml(page.babyName)}" oninput="pages[${currentPageIndex}].babyName = this.value" />
+              <input value="${escapeHtml(page.nannyName)}" oninput="pages[${currentPageIndex}].nannyName = this.value" />
+            </div>
+          </div>
+        `;
+        bindCardEvents(sheet, true);
+        return;
+      }
+
+      // 內頁（1~6張）
+      let cardsHTML = '';
+      for (let i = 0; i < page.count; i++) {
+        const slot = page.slots[i];
+        cardsHTML += buildPhotoCardHTML(i, slot, slot.caption, theme.border, page.deco, false);
+      }
+
+      sheet.innerHTML = `
+        <div class="a4-header">
+          <input class="a4-title-input" value="${escapeHtml(page.title)}" oninput="pages[${currentPageIndex}].title = this.value" />
+          <input class="a4-sub-input" value="${escapeHtml(page.subtitle)}" oninput="pages[${currentPageIndex}].subtitle = this.value" />
+        </div>
+        <div class="photo-grid" data-count="${page.count}">
+          ${cardsHTML}
+        </div>
+      `;
+      bindCardEvents(sheet, false);
+    }
+
+    function buildPhotoCardHTML(idx, slot, caption, borderColor, deco, isCover) {
+      const hasImg = !!slot.img;
+      const transformStr = `translate(${slot.offsetX || 0}px, ${slot.offsetY || 0}px) scale(${slot.scale || 1})`;
+      const decoHTML = deco && deco !== '無'
+        ? `<span class="corner-deco corner-tl">${deco}</span><span class="corner-deco corner-br">${deco}</span>`
+        : '';
+
+      const captionArea = isCover ? '' : `
+        <div class="caption-box">
+          <textarea class="caption-input" rows="2" placeholder="點這裡寫下這張照片的小故事..." oninput="updateCaption(${idx}, this.value)">${escapeHtml(caption || '')}</textarea>
+        </div>
+      `;
+
+      const changeBtnHTML = hasImg
+        ? `<button class="change-photo-badge" onclick="triggerUpload(event, ${idx})">🔄 換照片</button>`
+        : '';
+
+      return `
+        <div class="photo-card ${hasImg ? 'has-img' : ''}" data-slot="${idx}" style="border-color:${borderColor};">
+          ${decoHTML}
+          ${changeBtnHTML}
+          <div class="photo-frame" data-slot="${idx}">
+            ${hasImg
+              ? `<div class="photo-transform-layer" style="transform:${transformStr};">
+                   <img src="${slot.img}" />
+                   <div class="zoom-handle" data-slot="${idx}">⤡ 拉大小</div>
+                 </div>`
+              : `<div class="empty-hint"><span>📷</span>點此放第 ${idx + 1} 張照片</div>`
+            }
+          </div>
+          ${captionArea}
+        </div>
+      `;
+    }
+
+    // ====== 3. 方式A：手指按住右下角拉大小 ＋ 手指拖動照片位置 ＋ 雙指捏合 ======
+    function bindCardEvents(container, isCover) {
+      container.querySelectorAll('.photo-frame').forEach(frame => {
+        const idx = Number(frame.dataset.slot);
+        let isDraggingImg = false;
+        let startX = 0, startY = 0;
+        let origX = 0, origY = 0;
+        let initialPinchDist = 0;
+        let initialPinchScale = 1;
+
+        // 支援手機兩根手指捏合縮放
+        frame.addEventListener('touchstart', e => {
+          if (e.touches.length === 2) {
+            isDraggingImg = false;
+            const slot = isCover ? pages[currentPageIndex].photo : pages[currentPageIndex].slots[idx];
+            if (!slot || !slot.img) return;
+            initialPinchDist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            initialPinchScale = slot.scale || 1;
+          }
+        }, { passive: true });
+
+        frame.addEventListener('touchmove', e => {
+          if (e.touches.length === 2 && initialPinchDist > 0) {
+            const slot = isCover ? pages[currentPageIndex].photo : pages[currentPageIndex].slots[idx];
+            if (!slot || !slot.img) return;
+            const currentDist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            const ratio = currentDist / initialPinchDist;
+            slot.scale = Math.min(3.5, Math.max(0.5, initialPinchScale * ratio));
+            const layer = frame.querySelector('.photo-transform-layer');
+            if (layer) {
+              layer.style.transform = `translate(${slot.offsetX || 0}px, ${slot.offsetY || 0}px) scale(${slot.scale})`;
+            }
+          }
+        }, { passive: true });
+
+        // 單指按住照片滑動調整位置
+        frame.addEventListener('pointerdown', e => {
+          if (e.target.classList.contains('zoom-handle') || e.target.classList.contains('change-photo-badge')) return;
+          const slot = isCover ? pages[currentPageIndex].photo : pages[currentPageIndex].slots[idx];
+          if (!slot || !slot.img) {
+            triggerUpload(e, idx);
+            return;
+          }
+          isDraggingImg = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          origX = slot.offsetX || 0;
+          origY = slot.offsetY || 0;
+          frame.setPointerCapture(e.pointerId);
+        });
+
+        frame.addEventListener('pointermove', e => {
+          if (!isDraggingImg) return;
+          const slot = isCover ? pages[currentPageIndex].photo : pages[currentPageIndex].slots[idx];
+          slot.offsetX = origX + (e.clientX - startX);
+          slot.offsetY = origY + (e.clientY - startY);
+          const layer = frame.querySelector('.photo-transform-layer');
+          if (layer) {
+            layer.style.transform = `translate(${slot.offsetX}px, ${slot.offsetY}px) scale(${slot.scale || 1})`;
+          }
+        });
+
+        frame.addEventListener('pointerup', () => { isDraggingImg = false; });
+        frame.addEventListener('pointercancel', () => { isDraggingImg = false; });
+      });
+
+      // 右下角「⤡ 拉大小」圓點手把（緊貼照片右下角跟著跑）
+      container.querySelectorAll('.zoom-handle').forEach(handle => {
+        const idx = Number(handle.dataset.slot);
+        let isZooming = false;
+        let startDist = 0;
+        let startScale = 1;
+
+        handle.addEventListener('pointerdown', e => {
+          e.stopPropagation();
+          const slot = isCover ? pages[currentPageIndex].photo : pages[currentPageIndex].slots[idx];
+          if (!slot || !slot.img) return;
+          isZooming = true;
+          startDist = e.clientX + e.clientY;
+          startScale = slot.scale || 1;
+          handle.setPointerCapture(e.pointerId);
+        });
+
+        handle.addEventListener('pointermove', e => {
+          if (!isZooming) return;
+          const slot = isCover ? pages[currentPageIndex].photo : pages[currentPageIndex].slots[idx];
+          const delta = (e.clientX + e.clientY) - startDist;
+          const nextScale = Math.min(3.5, Math.max(0.5, startScale + delta * 0.01));
+          slot.scale = nextScale;
+          const layer = handle.parentElement;
+          if (layer) {
+            layer.style.transform = `translate(${slot.offsetX || 0}px, ${slot.offsetY || 0}px) scale(${slot.scale})`;
+          }
+        });
+
+        handle.addEventListener('pointerup', () => { isZooming = false; });
+        handle.addEventListener('pointercancel', () => { isZooming = false; });
+      });
+    }
+
+    // ====== 4. 上傳照片、切換張數、隨機邊框 ======
+    function triggerUpload(e, slotIdx) {
+      if (e) e.stopPropagation();
+      activeSlotIndex = slotIdx;
+      const input = document.getElementById('hiddenFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('hiddenFileInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        // 自動將高畫質手機照片壓縮到適合 A4 列印與 AI 辨識的最佳大小
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 1000;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const compressedImg = canvas.toDataURL('image/jpeg', 0.85);
+
+          const page = pages[currentPageIndex];
+          if (page.isCover) {
+            page.photo = { img: compressedImg, scale: 1, offsetX: 0, offsetY: 0 };
+          } else {
+            page.slots[activeSlotIndex].img = compressedImg;
+            page.slots[activeSlotIndex].scale = 1;
+            page.slots[activeSlotIndex].offsetX = 0;
+            page.slots[activeSlotIndex].offsetY = 0;
+          }
+          renderA4Sheet();
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
     });
-    return;
-  }
 
-  var randomText = sampleCaptions.at(Math.floor(Math.random() * sampleCaptions.length));
-  var tip = !apiKey ? '💡 尚未設定最下方的 AI 金鑰，目前先代入示範句子（可直接修改）。' : '💡 請先選取照片，AI 就會自動看圖寫字喔！';
-  setCaptionResult(randomText, tip);
-}
-function changeBgColor(color) { pages.at(currentIndex).bgColor = color; renderCanvas(); }
-function uploadBgImage(e) {
-  var file = e.target.files.item(0); if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(ev) { pages.at(currentIndex).bgImage = ev.target.result; renderCanvas(); };
-  reader.readAsDataURL(file);
-}
-function clearBgImage() { pages.at(currentIndex).bgImage = ''; renderCanvas(); }
-function addSticker(icon) {
-  var newId = Date.now();
-  pages.at(currentIndex).stickers.push({ id: newId, icon: icon, x: 260, y: 380 });
-  selectedStickerId = newId; renderCanvas();
-}
-function openFullPreview() {
-  var modal = document.getElementById('previewModal');
-  var list = document.getElementById('previewList');
-  document.getElementById('previewCount').textContent = pages.length;
-  list.innerHTML = '';
-  var scale = Math.min(1, (window.innerWidth - 48) / 595);
+    function setPhotoCount(num) {
+      const page = pages[currentPageIndex];
+      if (page.isCover) return;
+      page.count = num;
+      renderAll();
+    }
 
-  pages.forEach(function(p, idx) {
-    var card = document.createElement('div');
-    card.className = 'preview-card';
-    var label = document.createElement('div');
-    label.style.fontWeight = '800';
-    label.textContent = idx === 0 ? '第 1 頁（封面）' : '第 ' + (idx + 1) + ' 頁';
-    card.appendChild(label);
+    function updateCaption(idx, val) {
+      pages[currentPageIndex].slots[idx].caption = val;
+    }
 
-    var wrap = document.createElement('div');
-    wrap.style.width = (595 * scale) + 'px';
-    wrap.style.height = (842 * scale) + 'px';
-    wrap.style.overflow = 'hidden';
-    var dom = buildPageDOM(p, idx, false);
-    dom.style.transform = 'scale(' + scale + ')';
-    wrap.appendChild(dom);
-    card.appendChild(wrap);
-    list.appendChild(card);
-  });
-  modal.style.display = 'flex';
-}
-function closeFullPreview() {
-  document.getElementById('previewModal').style.display = 'none';
-}
-function printAllPages() {
-  selectedStickerId = null;
-  renderCanvas();
-  var container = document.getElementById('printContainer');
-  container.innerHTML = '';
-  pages.forEach(function(p, idx) {
-    var pageDiv = document.createElement('div');
-    pageDiv.className = 'print-page';
-    var inner = document.createElement('div');
-    inner.className = 'print-inner';
-    var dom = buildPageDOM(p, idx, false);
-    dom.style.boxShadow = 'none';
-    dom.style.border = 'none';
-    dom.style.borderRadius = '0';
-    inner.appendChild(dom);
-    pageDiv.appendChild(inner);
-    container.appendChild(pageDiv);
-  });
-  setTimeout(function() { window.print(); }, 250);
-}
-function renderAll() { renderTabs(); renderSidebar(); renderCanvas(); }
-renderAll();
-</script>
+    function resetCurrentZoom() {
+      const page = pages[currentPageIndex];
+      if (page.isCover && page.photo) {
+        page.photo.scale = 1;
+        page.photo.offsetX = 0;
+        page.photo.offsetY = 0;
+      } else if (!page.isCover) {
+        page.slots.forEach(s => {
+          s.scale = 1;
+          s.offsetX = 0;
+          s.offsetY = 0;
+        });
+      }
+      renderA4Sheet();
+    }
+
+    function randomizeStyle() {
+      const page = pages[currentPageIndex];
+      page.frameStyle = FRAME_STYLES[Math.floor(Math.random() * FRAME_STYLES.length)].id;
+      page.deco = DECOS[Math.floor(Math.random() * DECOS.length)];
+      page.colorIndex = Math.floor(Math.random() * COLOR_THEMES.length);
+      renderAll();
+    }
+
+    function addPage() {
+      if (pages.length >= 8) {
+        alert('最多一次製作 8 頁喔！');
+        return;
+      }
+      const nextNum = pages.length;
+      pages.push(createNewContentPage(`第${nextNum}頁`, 3));
+      currentPageIndex = pages.length - 1;
+      renderAll();
+    }
+
+    function deleteCurrentPage() {
+      if (pages[currentPageIndex].isCover) {
+        alert('封面不能刪除喔！');
+        return;
+      }
+      if (pages.length <= 2) {
+        alert('至少要保留 1 個內容頁喔！');
+        return;
+      }
+      if (confirm(`確定要刪除「${pages[currentPageIndex].tabName}」嗎？`)) {
+        pages.splice(currentPageIndex, 1);
+        pages.forEach((p, idx) => {
+          if (!p.isCover) p.tabName = `第${idx}頁`;
+        });
+        currentPageIndex = Math.max(0, currentPageIndex - 1);
+        renderAll();
+      }
+    }
+
+    // ====== 5. AI 看圖自動幫每張照片寫一段溫暖文字 ======
+    async function generateAICaptions() {
+      const apiKey = (localStorage.getItem('gemini_api_key') || '').trim();
+      if (!apiKey) {
+        alert('請先請家人點右上角「⚙」輸入一次 Gemini API 金鑰，就能自動寫字囉！');
+        openSettings();
+        return;
+      }
+
+      const page = pages[currentPageIndex];
+      if (page.isCover) {
+        alert('封面已經有標題囉，請切換到「第1頁」放好照片再按 AI 寫字！');
+        return;
+      }
+
+      const filledSlots = [];
+      for (let i = 0; i < page.count; i++) {
+        if (page.slots[i].img) {
+          filledSlots.push({ index: i, img: page.slots[i].img });
+        }
+      }
+
+      if (filledSlots.length === 0) {
+        alert('請先點格子放入至少 1 張照片，AI 才能看圖幫你寫說明喔！');
+        return;
+      }
+
+      const btn = document.getElementById('aiBtn');
+      const oldText = btn.textContent;
+      btn.textContent = '⏳ AI 正在仔細看照片寫字中...';
+      btn.disabled = true;
+
+      try {
+        const parts = [
+          {
+            text: `你是一位親切溫暖的台灣保母，正在幫幼兒製作給家長看的成長紀錄。請觀察以下 ${filledSlots.length} 張寶寶照片，為每一張寫一段簡短、口語、充滿愛意的繁體中文圖說（每張限 15 到 25 個中文字以內，方便排版在照片下方）。請只回傳純 JSON 陣列格式，例如：["第一張說明", "第二張說明"]，不要有任何多餘文字或 Markdown 標記。`
+          }
+        ];
+
+        filledSlots.forEach(item => {
+          const base64Data = item.img.split(',')[1];
+          parts.push({
+            inline_data: { mime_type: 'image/jpeg', data: base64Data }
+          });
+        });
+
+        // 組合完整 API 路徑，確保不會被截斷
+        const host = 'https://' + 'https://googleapis.com';
+        const path = '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+        const res = await fetch(host + path, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts }] })
+        });
+
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status);
+          throw new Error(errMsg);
+        }
+
+        let rawText = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || '[]';
+        const fence = String.fromCharCode(96, 96, 96);
+        rawText = rawText.split(fence + 'json').join('').split(fence).join('').trim();
+        const captions = JSON.parse(rawText);
+
+        filledSlots.forEach((item, idx) => {
+          if (captions[idx]) {
+            page.slots[item.index].caption = captions[idx];
+          }
+        });
+        renderA4Sheet();
+      } catch (err) {
+        console.error(err);
+        alert('AI 寫字失敗，原因：' + err.message + '\n（請確認右上角 ⚙ 裡的 AIzaSy 金鑰是否貼完整喔！）');
+      } finally {
+        btn.textContent = oldText;
+        btn.disabled = false;
+      }
+    }
+
+    // ====== 6. 一鍵將所有頁面匯出成高清 A4 PDF（零失敗率版本） ======
+    async function exportAllToPDF() {
+      const btn = document.getElementById('pdfBtn');
+      const oldText = btn.textContent;
+      btn.textContent = '⏳ 正在整理所有頁面準備存檔...';
+      btn.disabled = true;
+
+      const savedIndex = currentPageIndex;
+      const viewport = document.querySelector('.a4-viewport');
+      const originalHTML = viewport.innerHTML;
+
+      try {
+        // 先把所有頁面（封面＋內頁）同時渲染出來，方便一次存成多頁 PDF
+        let allPagesHTML = '';
+        for (let i = 0; i < pages.length; i++) {
+          currentPageIndex = i;
+          renderA4Sheet();
+          const sheetClone = document.getElementById('a4Sheet').outerHTML;
+          allPagesHTML += sheetClone;
+        }
+        viewport.innerHTML = allPagesHTML;
+
+        // 稍微等待圖片渲染完成後，呼叫瀏覽器原生「另存為 PDF」
+        await new Promise(r => setTimeout(r, 300));
+        window.print();
+      } catch (err) {
+        alert('匯出發生錯誤：' + err.message);
+      } finally {
+        // 存檔視窗關閉後，自動恢復原本單頁編輯畫面
+        viewport.innerHTML = originalHTML;
+        currentPageIndex = savedIndex;
+        renderAll();
+        btn.textContent = oldText;
+        btn.disabled = false;
+      }
+    }
+
+    // ====== 7. 設定視窗與輔助函式 ======
+    function openSettings() {
+      document.getElementById('apiKeyInput').value = localStorage.getItem('gemini_api_key') || '';
+      document.getElementById('settingsModal').style.display = 'flex';
+    }
+    function closeSettings() {
+      document.getElementById('settingsModal').style.display = 'none';
+    }
+    function saveSettings() {
+      const val = document.getElementById('apiKeyInput').value.trim();
+      localStorage.setItem('gemini_api_key', val);
+      closeSettings();
+      alert('✅ AI 金鑰已儲存！');
+    }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 啟動初始化
+    renderAll();
+  </script>
 </body>
 </html>
