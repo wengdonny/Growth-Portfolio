@@ -3,103 +3,197 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>幼兒成長檔案製作器</title>
+<title>幼兒成長檔案（簡易大字版）</title>
 <style>
-* { box-sizing: border-box; font-family: "Noto Sans TC", "PingFang TC", sans-serif; -webkit-tap-highlight-color: transparent; }
-body { margin: 0; background: #eef2f7; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
-@media (min-width: 900px) {
+* { box-sizing: border-box; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: #f1f5f9; color: #1e293b; font-size: 18px; display: flex; flex-direction: column; min-height: 100vh; }
+@media (min-width: 960px) {
   body { flex-direction: row; height: 100vh; overflow: hidden; }
-  .sidebar { width: 350px; height: 100vh; overflow-y: auto; border-right: 1px solid #dce3ec; border-bottom: none; }
+  .sidebar { width: 400px; height: 100vh; overflow-y: auto; border-right: 2px solid #cbd5e1; border-bottom: none; }
   .workspace { flex: 1; height: 100vh; overflow-y: auto; }
 }
-.sidebar { width: 100%; background: #fff; border-bottom: 1px solid #dce3ec; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-.sidebar h2 { margin: 0; font-size: 18px; color: #2b547e; }
-.panel-group { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-.panel-group h3 { margin: 0 0 2px; font-size: 14px; color: #475569; }
-label { font-size: 13px; color: #475569; display: flex; flex-direction: column; gap: 4px; }
-input[type="text"], input[type="password"], input[type="date"], textarea { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; width: 100%; }
-.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-button { padding: 9px 12px; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
-button:disabled { opacity: 0.6; }
-.btn-primary { background: #3b82f6; color: #fff; }
-.btn-secondary { background: #e2e8f0; color: #334155; }
-.btn-danger { background: #fee2e2; color: #b91c1c; }
-.btn-ai { background: #8b5cf6; color: #fff; }
-.sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.sticker-btn { font-size: 24px; background: #fff; border: 1px solid #e2e8f0; padding: 6px; border-radius: 8px; }
-.workspace { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 14px; gap: 14px; }
-.topbar { width: 100%; max-width: 620px; display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px 12px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); gap: 8px; flex-wrap: wrap; }
-.page-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-.tab-btn { background: #f1f5f9; color: #475569; padding: 7px 11px; }
+.sidebar { width: 100%; background: #fff; border-bottom: 2px solid #cbd5e1; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+.sidebar h2 { margin: 0; font-size: 22px; color: #1e40af; }
+.step-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.step-title { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; }
+label { font-size: 16px; font-weight: 700; color: #334155; display: flex; flex-direction: column; gap: 6px; }
+input[type="text"], input[type="password"], input[type="date"], textarea {
+  padding: 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 18px; width: 100%; background: #fff;
+}
+input[type="file"] { font-size: 16px; padding: 6px 0; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button {
+  padding: 11px 14px; border: none; border-radius: 10px; cursor: pointer;
+  font-size: 16px; font-weight: 700; flex: 1; min-height: 46px;
+}
+button:disabled { opacity: 0.55; }
+.btn-blue { background: #2563eb; color: #fff; }
+.btn-green { background: #059669; color: #fff; }
+.btn-amber { background: #d97706; color: #fff; }
+.btn-purple { background: #7c3aed; color: #fff; }
+.btn-gray { background: #e2e8f0; color: #1e293b; }
+.btn-red { background: #fee2e2; color: #b91c1c; }
+.thumb-preview { width: 100%; max-height: 160px; object-fit: contain; border-radius: 8px; border: 2px solid #cbd5e1; background: #fff; display: none; }
+.sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sticker-btn { font-size: 28px; background: #fff; border: 2px solid #cbd5e1; padding: 8px; border-radius: 10px; min-height: 52px; }
+.workspace { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 16px; }
+.topbar {
+  width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 12px;
+  background: #fff; padding: 14px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.page-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab-btn { background: #e2e8f0; color: #334155; padding: 10px 14px; font-size: 16px; flex: none; }
 .tab-btn.active { background: #2563eb; color: #fff; }
 .canvas-wrapper { width: 100%; display: flex; justify-content: center; overflow: hidden; }
-.page-canvas { width: 595px; height: 842px; background-color: #fffdf7; background-size: cover; background-position: center; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); position: relative; overflow: hidden; flex-shrink: 0; border: 1px solid #e2e8f0; transform-origin: top center; }
-.cover-title { position: absolute; top: 90px; left: 50%; transform: translateX(-50%); font-size: 64px; font-weight: 900; letter-spacing: 8px; color: #2b547e; text-shadow: 2px 2px 0px rgba(255,255,255,0.85); white-space: nowrap; user-select: none; }
-.draggable { position: absolute; cursor: move; user-select: none; touch-action: none; padding: 6px 12px; border-radius: 8px; border: 2px dashed rgba(59,130,246,0.45); }
-.info-box { background: rgba(255, 255, 255, 0.88); box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-size: 22px; font-weight: 700; color: #334155; white-space: nowrap; }
-.sticker-item { font-size: 48px; line-height: 1; padding: 4px; border-color: transparent; }
-.sticker-item.selected { border-color: #ef4444; background: rgba(255,255,255,0.4); }
-.del-badge { position: absolute; top: -12px; right: -12px; width: 26px; height: 26px; border-radius: 50%; background: #ef4444; color: #fff; font-size: 14px; font-weight: bold; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.25); cursor: pointer; }
-.inner-page-layout { width: 100%; height: 100%; padding: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
-.page-badge { position: absolute; top: 24px; right: 28px; background: rgba(255,255,255,0.85); padding: 4px 12px; border-radius: 20px; font-size: 13px; color: #64748b; font-weight: 600; }
-.photo-frame { width: 460px; height: 420px; background: rgba(255,255,255,0.88); border: 8px solid #fff; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; overflow: hidden; color: #94a3b8; font-size: 16px; }
-.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
-.caption-card { width: 460px; background: rgba(255,255,255,0.92); padding: 18px 22px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); font-size: 20px; line-height: 1.6; color: #1e293b; text-align: center; min-height: 84px; display: flex; align-items: center; justify-content: center; }
-.hint { font-size: 12px; color: #64748b; line-height: 1.4; }
-.status-text { font-size: 12px; color: #7c3aed; font-weight: 600; }
+.page-canvas {
+  width: 595px; height: 842px; background-color: #fffdf7;
+  background-size: cover; background-position: center;
+  border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+  position: relative; overflow: hidden; flex-shrink: 0;
+  border: 2px solid #cbd5e1; transform-origin: top center;
+}
+.cover-title {
+  position: absolute; top: 75px; left: 50%; transform: translateX(-50%);
+  font-weight: 900; letter-spacing: 6px; color: #1e3a8a;
+  text-shadow: 2px 2px 0px rgba(255,255,255,0.9); white-space: nowrap; user-select: none;
+}
+.draggable {
+  position: absolute; cursor: move; user-select: none; touch-action: none;
+  border: 2.5px dashed rgba(37,99,235,0.55); border-radius: 10px;
+}
+.info-box {
+  background: rgba(255, 255, 255, 0.92); padding: 10px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); font-weight: 800; color: #1e293b; white-space: nowrap;
+}
+.photo-box {
+  background: #fff; padding: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.photo-box img { width: 100%; height: auto; display: block; pointer-events: none; border-radius: 6px; }
+.photo-empty { width: 420px; height: 300px; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 20px; font-weight: 700; text-align: center; }
+.caption-box {
+  width: 480px; background: rgba(255,255,255,0.94); padding: 16px 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08); font-size: 21px; line-height: 1.6;
+  color: #0f172a; text-align: center; font-weight: 600;
+}
+.page-badge {
+  position: absolute; top: 20px; right: 24px; background: rgba(255,255,255,0.88);
+  padding: 5px 14px; border-radius: 20px; font-size: 14px; color: #475569; font-weight: 700;
+}
+.sticker-item { font-size: 52px; line-height: 1; padding: 4px; border-color: transparent; }
+.sticker-item.selected { border-color: #ef4444; background: rgba(255,255,255,0.5); }
+.del-badge {
+  position: absolute; top: -14px; right: -14px; width: 32px; height: 32px; border-radius: 50%;
+  background: #ef4444; color: #fff; font-size: 18px; font-weight: bold;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.3); cursor: pointer;
+}
+.tip { font-size: 14px; color: #475569; line-height: 1.5; }
+.status-msg { font-size: 15px; color: #6d28d9; font-weight: 700; }
+details { background: #f1f5f9; padding: 10px 12px; border-radius: 10px; font-size: 15px; }
+summary { font-weight: 700; cursor: pointer; color: #475569; }
+
+/* 整本預覽彈窗 */
+.preview-modal {
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88);
+  z-index: 9999; flex-direction: column; align-items: center; overflow-y: auto; padding: 20px 12px 60px; gap: 20px;
+}
+.preview-bar {
+  position: sticky; top: 0; z-index: 10; width: 100%; max-width: 640px;
+  background: #fff; padding: 12px 16px; border-radius: 12px; display: flex; gap: 10px; justify-content: space-between; align-items: center;
+}
+.preview-card { background: #fff; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.preview-card .draggable { border: none !important; }
+#printContainer { display: none; }
+
 @media print {
-  body { background: #fff; display: block; }
-  .sidebar, .topbar, .del-badge { display: none !important; }
-  .workspace { padding: 0; }
-  .canvas-wrapper { height: auto !important; }
-  .page-canvas { transform: none !important; box-shadow: none; border: none; margin: 0; }
-  .draggable { border: none !important; }
+  @page { size: A4 portrait; margin: 0; }
+  body { background: #fff !important; display: block !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sidebar, .workspace, .preview-modal { display: none !important; }
+  #printContainer { display: block !important; }
+  .print-page {
+    width: 210mm; height: 297mm; position: relative; overflow: hidden;
+    background-size: cover; background-position: center;
+    page-break-after: always; break-after: page;
+  }
+  .print-page:last-child { page-break-after: auto; break-after: auto; }
+  .print-inner { width: 595px; height: 842px; transform: scale(1.3333); transform-origin: top left; position: relative; }
+  .print-page .draggable { border: none !important; }
 }
 </style>
 </head>
 <body>
 <aside class="sidebar">
-  <h2>🎨 成長檔案編輯器</h2>
-  <div class="panel-group">
-    <h3>🤖 AI 識圖金鑰（選填，僅存於本機）</h3>
-    <label>Google Gemini API Key
-      <input type="password" id="inputApiKey" placeholder="貼上 AIza 開頭的金鑰..." onchange="saveApiKey(this.value)" />
-    </label>
-    <div class="hint">填入後上傳照片會<strong>自動看圖寫出 10–25 字敘述</strong>；未填則用內建句庫。</div>
-  </div>
-  <div class="panel-group">
-    <h3>1. 頁面管理（2～5 頁）</h3>
+  <h2>📖 幼兒成長檔案（簡易版）</h2>
+
+  <div class="step-box">
+    <div class="step-title">第 1 步：選擇頁面（2～5 頁）</div>
     <div class="row">
-      <button class="btn-primary" onclick="addPage()">＋ 新增內頁</button>
-      <button class="btn-danger" onclick="removeCurrentPage()">刪除本頁</button>
+      <button class="btn-blue" onclick="addPage()">＋ 多加一頁</button>
+      <button class="btn-red" onclick="removeCurrentPage()">刪除這頁</button>
     </div>
-    <div class="hint">目前總頁數：<span id="totalPagesText">3</span> / 5 頁</div>
+    <div class="tip">目前共有 <strong><span id="totalPagesText">3</span> 頁</strong>（最多 5 頁）</div>
   </div>
-  <div class="panel-group" id="coverSettings">
-    <h3>2. 封面資料（下方畫布可用手指拖曳）</h3>
-    <label>封面大標題 <input type="text" id="inputTitle" value="成長檔案" oninput="updateCoverData()" /></label>
-    <label>幼兒姓名 <input type="text" id="inputName" value="王小明" oninput="updateCoverData()" /></label>
-    <label>出生日期 <input type="date" id="inputBirth" value="2023-05-12" oninput="updateCoverData()" /></label>
-    <div class="hint">💡 手指按住下方畫布的「姓名」或「出生日期」即可滑動微調位置。</div>
-  </div>
-  <div class="panel-group" id="innerSettings" style="display:none;">
-    <h3>2. 本頁照片與敘述（可直接修改）</h3>
-    <label>上傳孩子照片（上傳後自動 AI 識圖） <input type="file" id="inputPhoto" accept="image/*" onchange="uploadPhoto(event)" /></label>
-    <label>圖片說明文字（AI 生成後可自行修改） <textarea id="inputCaption" rows="3" maxlength="50" oninput="updateCaptionText()"></textarea></label>
-    <div class="row" style="justify-content:space-between;">
-      <span class="hint">目前字數：<strong id="charCount">0</strong> 字</span>
-      <button class="btn-ai" id="btnAiCaption" onclick="generateAICaption()">✨ AI 重新識圖生成</button>
+
+  <div class="step-box" id="coverSettings">
+    <div class="step-title">第 2 步：填寫封面文字</div>
+    <label>封面大標題
+      <input type="text" id="inputTitle" value="成長檔案" oninput="updateCoverData()" />
+    </label>
+    <div class="row">
+      <button class="btn-gray" onclick="resizeCoverText('title', -6)">➖ 標題變小</button>
+      <button class="btn-gray" onclick="resizeCoverText('title', 6)">➕ 標題變大</button>
     </div>
-    <div class="status-text" id="aiStatus"></div>
+
+    <label>小朋友姓名
+      <input type="text" id="inputName" value="王小明" oninput="updateCoverData()" />
+    </label>
+    <label>出生日期
+      <input type="date" id="inputBirth" value="2023-05-12" oninput="updateCoverData()" />
+    </label>
+    <div class="row">
+      <button class="btn-gray" onclick="resizeCoverText('info', -3)">➖ 姓名生日變小</button>
+      <button class="btn-gray" onclick="resizeCoverText('info', 3)">➕ 姓名生日變大</button>
+    </div>
+    <div class="tip">👆 用手指按住右邊（或下方）紙張上的「姓名」或「出生日期」，就能自由移動位置。</div>
   </div>
-  <div class="panel-group">
-    <h3>3. 本頁背景樣式</h3>
-    <label>背景顏色 <input type="color" id="inputBgColor" value="#fffdf7" onchange="changeBgColor(this.value)" style="width:100%; height:38px; padding:2px;" /></label>
-    <label>上傳背景圖片 <input type="file" id="inputBgImage" accept="image/*" onchange="uploadBgImage(event)" /></label>
-    <button class="btn-secondary" onclick="clearBgImage()">移除背景圖片</button>
+
+  <div class="step-box" id="innerSettings" style="display:none;">
+    <div class="step-title">第 2 步：放照片與說明</div>
+    <label>點下面按鈕選取照片
+      <input type="file" id="inputPhoto" accept="image/*" onchange="uploadPhoto(event)" />
+    </label>
+    <img id="thumbPreview" class="thumb-preview" alt="照片預覽" />
+    <div class="tip" id="photoDimText">尚未選取照片</div>
+
+    <div class="row">
+      <button class="btn-gray" onclick="resizePhoto(-35)">➖ 照片縮小</button>
+      <button class="btn-gray" onclick="resizePhoto(35)">➕ 照片放大</button>
+    </div>
+
+    <label>照片說明文字（AI 寫完可自己改）
+      <textarea id="inputCaption" rows="3" maxlength="50" oninput="updateCaptionText()"></textarea>
+    </label>
+    <div class="row">
+      <span class="tip" style="flex:none;">字數：<strong id="charCount">0</strong> 字</span>
+      <button class="btn-purple" id="btnAiCaption" onclick="generateAICaption()">✨ AI 幫我寫說明</button>
+    </div>
+    <div class="status-msg" id="aiStatus"></div>
+    <div class="tip">👆 紙張上的「照片」和「文字框」都可以用手指按住自由移動擺放！</div>
   </div>
-  <div class="panel-group">
-    <h3>4. 新增小圖案（點一下加入）</h3>
+
+  <div class="step-box">
+    <div class="step-title">第 3 步：換紙張背景（每頁可不同）</div>
+    <label>選擇背景顏色
+      <input type="color" id="inputBgColor" value="#fffdf7" onchange="changeBgColor(this.value)" style="width:100%; height:44px; padding:2px;" />
+    </label>
+    <label>或選一張背景圖片
+      <input type="file" id="inputBgImage" accept="image/*" onchange="uploadBgImage(event)" />
+    </label>
+    <button class="btn-gray" onclick="clearBgImage()">清除背景圖片</button>
+  </div>
+
+  <div class="step-box">
+    <div class="step-title">第 4 步：加可愛小圖案</div>
     <div class="sticker-grid">
       <button class="sticker-btn" onclick="addSticker('⭐')">⭐</button>
       <button class="sticker-btn" onclick="addSticker('❤️')">❤️</button>
@@ -110,24 +204,65 @@ button:disabled { opacity: 0.6; }
       <button class="sticker-btn" onclick="addSticker('🎈')">🎈</button>
       <button class="sticker-btn" onclick="addSticker('👑')">👑</button>
     </div>
-    <div class="hint">加入後可用手指拖曳；<strong>點一下貼紙</strong>出現紅色「✕」可刪除。</div>
+    <div class="tip">點小圖案會加到紙上，可用手指拖曳；<strong>點一下圖案</strong>出現紅色「✕」可刪除。</div>
   </div>
+
+  <details>
+    <summary>⚙️ 家長／老師設定：AI 識圖金鑰</summary>
+    <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+      <input type="password" id="inputApiKey" placeholder="貼上 AIza 開頭的金鑰..." onchange="saveApiKey(this.value)" />
+      <div class="tip">設定一次會自動記住，之後長輩上傳照片就會自動看圖寫字。</div>
+    </div>
+  </details>
 </aside>
 
 <main class="workspace">
   <div class="topbar">
     <div class="page-tabs" id="pageTabs"></div>
-    <button class="btn-primary" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+    <div class="row">
+      <button class="btn-amber" onclick="openFullPreview()">👁️ 預覽整本畫面</button>
+      <button class="btn-green" onclick="printAllPages()">🖨️ 匯出整本 PDF</button>
+    </div>
   </div>
   <div class="canvas-wrapper" id="canvasWrapper">
     <div class="page-canvas" id="canvas"></div>
   </div>
 </main>
+
+<div class="preview-modal" id="previewModal">
+  <div class="preview-bar">
+    <strong>📖 整本成長檔案預覽（共 <span id="previewCount">0</span> 頁）</strong>
+    <div class="row" style="flex:none;">
+      <button class="btn-green" onclick="closeFullPreview(); printAllPages();">🖨️ 直接匯出 PDF</button>
+      <button class="btn-gray" onclick="closeFullPreview()">✕ 關閉預覽</button>
+    </div>
+  </div>
+  <div id="previewList" style="display:flex; flex-direction:column; gap:20px; align-items:center; width:100%;"></div>
+</div>
+
+<div id="printContainer"></div>
+
 <script>
 var pages = new Array(
-  { type: 'cover', bgColor: '#fff8e7', bgImage: '', title: '成長檔案', name: '王小明', birth: '2023-05-12', namePos: { x: 185, y: 360 }, birthPos: { x: 155, y: 430 }, stickers: new Array({ id: 1, icon: '🌈', x: 70, y: 60 }, { id: 2, icon: '🦖', x: 460, y: 680 }) },
-  { type: 'inner', bgColor: '#f0f9ff', bgImage: '', photo: '', caption: '開心地探索新玩具，臉上掛著滿滿的笑容！', stickers: new Array({ id: 3, icon: '⭐', x: 55, y: 55 }) },
-  { type: 'inner', bgColor: '#fdf2f8', bgImage: '', photo: '', caption: '今天和好朋友一起玩積木，專注的模樣好可愛。', stickers: new Array({ id: 4, icon: '🎈', x: 480, y: 60 }) }
+  {
+    type: 'cover', bgColor: '#fff8e7', bgImage: '',
+    title: '成長檔案', titleSize: 64,
+    name: '王小明', birth: '2023-05-12', infoSize: 24,
+    namePos: { x: 185, y: 360 }, birthPos: { x: 155, y: 440 },
+    stickers: new Array({ id: 1, icon: '🌈', x: 70, y: 60 }, { id: 2, icon: '🦖', x: 460, y: 680 })
+  },
+  {
+    type: 'inner', bgColor: '#f0f9ff', bgImage: '',
+    photo: '', origW: 0, origH: 0, photoW: 420, photoPos: { x: 87, y: 75 },
+    caption: '開心地探索新玩具，臉上掛著滿滿的笑容！', captionPos: { x: 57, y: 540 },
+    stickers: new Array({ id: 3, icon: '⭐', x: 55, y: 55 })
+  },
+  {
+    type: 'inner', bgColor: '#fdf2f8', bgImage: '',
+    photo: '', origW: 0, origH: 0, photoW: 420, photoPos: { x: 87, y: 75 },
+    caption: '今天和好朋友一起玩積木，專注的模樣好可愛。', captionPos: { x: 57, y: 540 },
+    stickers: new Array({ id: 4, icon: '🎈', x: 480, y: 60 })
+  }
 );
 var currentIndex = 0, currentScale = 1, selectedStickerId = null;
 var sampleCaptions = new Array('專注地動手操作教具，展現滿滿的好奇心！', '露出燦爛的笑容，和大家一起享受快樂時光。', '勇敢嘗試新事物，跨出成長的一大步真棒！', '認真聽故事的模樣好可愛，眼神閃閃發亮呢。', '開心地在戶外奔跑探索，充滿無限的活力！', '和好朋友分享玩具，學會合作與溫暖的互動。');
@@ -173,71 +308,91 @@ function renderSidebar() {
     document.getElementById('inputPhoto').value = '';
     document.getElementById('inputCaption').value = page.caption;
     document.getElementById('charCount').textContent = page.caption.length;
+
+    var thumb = document.getElementById('thumbPreview');
+    var dimText = document.getElementById('photoDimText');
+    if (page.photo) {
+      thumb.src = page.photo;
+      thumb.style.display = 'block';
+      dimText.textContent = '原始大小：' + page.origW + ' × ' + page.origH + ' 像素（目前寬度 ' + page.photoW + '）';
+    } else {
+      thumb.style.display = 'none';
+      dimText.textContent = '尚未選取照片';
+    }
   }
 }
 
-function renderCanvas() {
-  var canvas = document.getElementById('canvas');
-  var page = pages.at(currentIndex);
-  canvas.innerHTML = '';
-  canvas.style.backgroundColor = page.bgColor;
-  canvas.style.backgroundImage = page.bgImage ? 'url(' + page.bgImage + ')' : 'none';
-  canvas.onclick = function(e) { if (e.target === canvas) { selectedStickerId = null; renderCanvas(); } };
+function buildPageDOM(page, pageIdx, interactive) {
+  var box = document.createElement('div');
+  box.className = 'page-canvas';
+  box.style.backgroundColor = page.bgColor;
+  box.style.backgroundImage = page.bgImage ? 'url(' + page.bgImage + ')' : 'none';
+
+  if (interactive) {
+    box.onclick = function(e) { if (e.target === box) { selectedStickerId = null; renderCanvas(); } };
+  }
 
   if (page.type === 'cover') {
     var titleEl = document.createElement('div');
     titleEl.className = 'cover-title';
+    titleEl.style.fontSize = (page.titleSize || 64) + 'px';
     titleEl.textContent = page.title || '成長檔案';
-    canvas.appendChild(titleEl);
+    box.appendChild(titleEl);
 
     var nameEl = document.createElement('div');
     nameEl.className = 'draggable info-box';
+    nameEl.style.fontSize = (page.infoSize || 24) + 'px';
     nameEl.style.left = page.namePos.x + 'px';
     nameEl.style.top = page.namePos.y + 'px';
     nameEl.textContent = '姓名：' + page.name;
-    makeDraggable(nameEl, function(x, y) { page.namePos = { x: x, y: y }; });
-    canvas.appendChild(nameEl);
+    if (interactive) makeDraggable(nameEl, function(x, y) { page.namePos = { x: x, y: y }; });
+    box.appendChild(nameEl);
 
     var birthEl = document.createElement('div');
     birthEl.className = 'draggable info-box';
+    birthEl.style.fontSize = (page.infoSize || 24) + 'px';
     birthEl.style.left = page.birthPos.x + 'px';
     birthEl.style.top = page.birthPos.y + 'px';
     birthEl.textContent = '出生日期：' + page.birth;
-    makeDraggable(birthEl, function(x, y) { page.birthPos = { x: x, y: y }; });
-    canvas.appendChild(birthEl);
+    if (interactive) makeDraggable(birthEl, function(x, y) { page.birthPos = { x: x, y: y }; });
+    box.appendChild(birthEl);
   } else {
-    var layout = document.createElement('div');
-    layout.className = 'inner-page-layout';
     var badge = document.createElement('div');
     badge.className = 'page-badge';
-    badge.textContent = pages.at(0).name + ' 的成長紀錄 · P.' + (currentIndex + 1);
-    layout.appendChild(badge);
+    badge.textContent = pages.at(0).name + ' 的成長紀錄 · 第 ' + (pageIdx + 1) + ' 頁';
+    box.appendChild(badge);
 
-    var frame = document.createElement('div');
-    frame.className = 'photo-frame';
+    var photoEl = document.createElement('div');
+    photoEl.className = 'draggable photo-box';
+    photoEl.style.width = page.photoW + 'px';
+    photoEl.style.left = page.photoPos.x + 'px';
+    photoEl.style.top = page.photoPos.y + 'px';
     if (page.photo) {
       var img = document.createElement('img');
       img.src = page.photo;
-      frame.appendChild(img);
+      photoEl.appendChild(img);
     } else {
-      frame.textContent = '📷 請從上方上傳幼兒照片';
+      photoEl.innerHTML = '<div class="photo-empty">📷 點左方（或上方）選取照片</div>';
     }
-    layout.appendChild(frame);
+    if (interactive) makeDraggable(photoEl, function(x, y) { page.photoPos = { x: x, y: y }; });
+    box.appendChild(photoEl);
 
-    var caption = document.createElement('div');
-    caption.className = 'caption-card';
-    caption.textContent = page.caption || '（尚未輸入圖片敘述）';
-    layout.appendChild(caption);
-    canvas.appendChild(layout);
+    var capEl = document.createElement('div');
+    capEl.className = 'draggable caption-box';
+    capEl.style.left = page.captionPos.x + 'px';
+    capEl.style.top = page.captionPos.y + 'px';
+    capEl.textContent = page.caption || '（尚未輸入照片說明）';
+    if (interactive) makeDraggable(capEl, function(x, y) { page.captionPos = { x: x, y: y }; });
+    box.appendChild(capEl);
   }
 
   page.stickers.forEach(function(st) {
     var stEl = document.createElement('div');
-    stEl.className = 'draggable sticker-item' + (selectedStickerId === st.id ? ' selected' : '');
+    stEl.className = 'draggable sticker-item' + (interactive && selectedStickerId === st.id ? ' selected' : '');
     stEl.style.left = st.x + 'px';
     stEl.style.top = st.y + 'px';
     stEl.textContent = st.icon;
-    if (selectedStickerId === st.id) {
+    if (interactive && selectedStickerId === st.id) {
       var delBtn = document.createElement('div');
       delBtn.className = 'del-badge';
       delBtn.textContent = '✕';
@@ -249,9 +404,22 @@ function renderCanvas() {
       };
       stEl.appendChild(delBtn);
     }
-    makeDraggable(stEl, function(x, y) { st.x = x; st.y = y; }, function() { selectedStickerId = st.id; renderCanvas(); });
-    canvas.appendChild(stEl);
+    if (interactive) {
+      makeDraggable(stEl, function(x, y) { st.x = x; st.y = y; }, function() { selectedStickerId = st.id; renderCanvas(); });
+    }
+    box.appendChild(stEl);
   });
+
+  return box;
+}
+
+function renderCanvas() {
+  var wrapper = document.getElementById('canvasWrapper');
+  wrapper.innerHTML = '';
+  var dom = buildPageDOM(pages.at(currentIndex), currentIndex, true);
+  dom.id = 'canvas';
+  wrapper.appendChild(dom);
+  adjustCanvasScale();
 }
 
 function makeDraggable(el, onEnd, onTap) {
@@ -260,8 +428,8 @@ function makeDraggable(el, onEnd, onTap) {
   function onMove(cx, cy) {
     var dx = (cx - startX) / currentScale, dy = (cy - startY) / currentScale;
     if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
-    var nx = Math.max(0, Math.min(540, Math.round(origX + dx)));
-    var ny = Math.max(0, Math.min(790, Math.round(origY + dy)));
+    var nx = Math.max(-40, Math.min(540, Math.round(origX + dx)));
+    var ny = Math.max(-20, Math.min(790, Math.round(origY + dy)));
     el.style.left = nx + 'px'; el.style.top = ny + 'px';
     onEnd(nx, ny);
   }
@@ -279,12 +447,17 @@ function makeDraggable(el, onEnd, onTap) {
 
 function addPage() {
   if (pages.length >= 5) { alert('最多只能建立 5 頁喔！'); return; }
-  pages.push({ type: 'inner', bgColor: '#fffdf7', bgImage: '', photo: '', caption: '記錄寶貝成長的每一個珍貴瞬間！', stickers: new Array() });
+  pages.push({
+    type: 'inner', bgColor: '#fffdf7', bgImage: '',
+    photo: '', origW: 0, origH: 0, photoW: 420, photoPos: { x: 87, y: 75 },
+    caption: '記錄寶貝成長的每一個珍貴瞬間！', captionPos: { x: 57, y: 540 },
+    stickers: new Array()
+  });
   currentIndex = pages.length - 1; selectedStickerId = null; renderAll();
 }
 function removeCurrentPage() {
-  if (currentIndex === 0) { alert('第 1 頁為封面，無法刪除喔！'); return; }
-  if (pages.length <= 2) { alert('成長檔案至少需要保留 2 頁！'); return; }
+  if (currentIndex === 0) { alert('第 1 頁是封面，不能刪除喔！'); return; }
+  if (pages.length <= 2) { alert('成長檔案至少要有 2 頁！'); return; }
   pages.splice(currentIndex, 1); currentIndex = Math.max(0, currentIndex - 1); selectedStickerId = null; renderAll();
 }
 function updateCoverData() {
@@ -294,16 +467,32 @@ function updateCoverData() {
   p.birth = document.getElementById('inputBirth').value;
   renderCanvas();
 }
-function resizeImageBase64(dataUrl, maxDim, cb) {
+function resizeCoverText(target, delta) {
+  var p = pages.at(0);
+  if (target === 'title') {
+    p.titleSize = Math.max(32, Math.min(96, (p.titleSize || 64) + delta));
+  } else {
+    p.infoSize = Math.max(16, Math.min(44, (p.infoSize || 24) + delta));
+  }
+  renderCanvas();
+}
+function resizePhoto(delta) {
+  var p = pages.at(currentIndex);
+  p.photoW = Math.max(180, Math.min(560, p.photoW + delta));
+  renderSidebar();
+  renderCanvas();
+}
+function processUploadedImage(dataUrl, maxDim, cb) {
   var img = new Image();
   img.onload = function() {
-    var w = img.width, h = img.height;
+    var ow = img.width, oh = img.height;
+    var w = ow, h = oh;
     if (w > maxDim || h > maxDim) {
       if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; }
     }
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     c.getContext('2d').drawImage(img, 0, 0, w, h);
-    cb(c.toDataURL('image/jpeg', 0.8));
+    cb(c.toDataURL('image/jpeg', 0.85), ow, oh);
   };
   img.src = dataUrl;
 }
@@ -311,8 +500,15 @@ function uploadPhoto(e) {
   var file = e.target.files.item(0); if (!file) return;
   var reader = new FileReader();
   reader.onload = function(ev) {
-    resizeImageBase64(ev.target.result, 1024, function(url) {
-      pages.at(currentIndex).photo = url; renderCanvas(); generateAICaption();
+    processUploadedImage(ev.target.result, 1200, function(url, ow, oh) {
+      var p = pages.at(currentIndex);
+      p.photo = url;
+      p.origW = ow;
+      p.origH = oh;
+      p.photoW = ow >= oh ? 440 : 340;
+      renderSidebar();
+      renderCanvas();
+      generateAICaption();
     });
   };
   reader.readAsDataURL(file);
@@ -338,13 +534,12 @@ function generateAICaption() {
 
   if (page.photo && apiKey) {
     btn.disabled = true;
-    statusEl.textContent = '⏳ AI 正在觀察照片內容並撰寫敘述...';
+    statusEl.textContent = '⏳ AI 正在看照片寫說明，請稍等...';
     var base64Data = page.photo.split(',').at(1);
     var childName = pages.at(0).name || '寶貝';
     var promptText = '你是一位溫暖細心的幼兒園老師。請觀察這張幼兒照片的動作、表情或互動，為「' + childName + '」寫一段繁體中文成長紀錄圖片說明。嚴格限制總字數在10到25個中文字之間（含標點符號），語氣溫馨自然，直接輸出這一句話即可，不要加引號或多餘解釋。';
     var host = 'https://generativelanguage.' + 'googleapis.com';
     var endpoint = host + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(apiKey);
-
 
     fetch(endpoint, {
       method: 'POST',
@@ -356,7 +551,7 @@ function generateAICaption() {
       btn.disabled = false;
       if (data.candidates && data.candidates.length > 0) {
         var aiText = data.candidates.at(0).content.parts.at(0).text.trim();
-        setCaptionResult(aiText, '✅ AI 識圖完成！你可以直接在上方文字框修改內容。');
+        setCaptionResult(aiText, '✅ AI 寫好了！如果覺得哪裡要改，直接在上面文字框修改就好。');
       } else {
         var errMsg = (data.error && data.error.message) ? data.error.message : '識圖失敗，已改用備用句庫';
         setCaptionResult(sampleCaptions.at(Math.floor(Math.random() * sampleCaptions.length)), '⚠️ ' + errMsg);
@@ -364,13 +559,13 @@ function generateAICaption() {
     })
     .catch(function() {
       btn.disabled = false;
-      setCaptionResult(sampleCaptions.at(Math.floor(Math.random() * sampleCaptions.length)), '⚠️ 網路連線異常，已先代入示範句，可自行修改。');
+      setCaptionResult(sampleCaptions.at(Math.floor(Math.random() * sampleCaptions.length)), '⚠️ 網路不穩，已先代入示範句，可自行修改。');
     });
     return;
   }
 
   var randomText = sampleCaptions.at(Math.floor(Math.random() * sampleCaptions.length));
-  var tip = !apiKey ? '💡 尚未填寫上方 API Key，目前為示範句庫（可直接在文字框修改）。' : '💡 請先上傳照片，AI 就能針對照片內容自動識圖喔！';
+  var tip = !apiKey ? '💡 尚未設定最下方的 AI 金鑰，目前先代入示範句子（可直接修改）。' : '💡 請先選取照片，AI 就會自動看圖寫字喔！';
   setCaptionResult(randomText, tip);
 }
 function changeBgColor(color) { pages.at(currentIndex).bgColor = color; renderCanvas(); }
@@ -386,7 +581,57 @@ function addSticker(icon) {
   pages.at(currentIndex).stickers.push({ id: newId, icon: icon, x: 260, y: 380 });
   selectedStickerId = newId; renderCanvas();
 }
-function renderAll() { renderTabs(); renderSidebar(); renderCanvas(); adjustCanvasScale(); }
+function openFullPreview() {
+  var modal = document.getElementById('previewModal');
+  var list = document.getElementById('previewList');
+  document.getElementById('previewCount').textContent = pages.length;
+  list.innerHTML = '';
+  var scale = Math.min(1, (window.innerWidth - 48) / 595);
+
+  pages.forEach(function(p, idx) {
+    var card = document.createElement('div');
+    card.className = 'preview-card';
+    var label = document.createElement('div');
+    label.style.fontWeight = '800';
+    label.textContent = idx === 0 ? '第 1 頁（封面）' : '第 ' + (idx + 1) + ' 頁';
+    card.appendChild(label);
+
+    var wrap = document.createElement('div');
+    wrap.style.width = (595 * scale) + 'px';
+    wrap.style.height = (842 * scale) + 'px';
+    wrap.style.overflow = 'hidden';
+    var dom = buildPageDOM(p, idx, false);
+    dom.style.transform = 'scale(' + scale + ')';
+    wrap.appendChild(dom);
+    card.appendChild(wrap);
+    list.appendChild(card);
+  });
+  modal.style.display = 'flex';
+}
+function closeFullPreview() {
+  document.getElementById('previewModal').style.display = 'none';
+}
+function printAllPages() {
+  selectedStickerId = null;
+  renderCanvas();
+  var container = document.getElementById('printContainer');
+  container.innerHTML = '';
+  pages.forEach(function(p, idx) {
+    var pageDiv = document.createElement('div');
+    pageDiv.className = 'print-page';
+    var inner = document.createElement('div');
+    inner.className = 'print-inner';
+    var dom = buildPageDOM(p, idx, false);
+    dom.style.boxShadow = 'none';
+    dom.style.border = 'none';
+    dom.style.borderRadius = '0';
+    inner.appendChild(dom);
+    pageDiv.appendChild(inner);
+    container.appendChild(pageDiv);
+  });
+  setTimeout(function() { window.print(); }, 250);
+}
+function renderAll() { renderTabs(); renderSidebar(); renderCanvas(); }
 renderAll();
 </script>
 </body>
