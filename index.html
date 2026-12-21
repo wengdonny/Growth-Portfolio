@@ -343,7 +343,8 @@ function generateAICaption() {
     var childName = pages.at(0).name || '寶貝';
     var promptText = '你是一位溫暖細心的幼兒園老師。請觀察這張幼兒照片的動作、表情或互動，為「' + childName + '」寫一段繁體中文成長紀錄圖片說明。嚴格限制總字數在10到25個中文字之間（含標點符號），語氣溫馨自然，直接輸出這一句話即可，不要加引號或多餘解釋。';
     var host = 'https://generativelanguage.' + 'googleapis.com';
-    var endpoint = host + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+    var endpoint = host + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(apiKey);
+
 
     fetch(endpoint, {
       method: 'POST',
