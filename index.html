@@ -314,7 +314,16 @@
       cursor: pointer;
       touch-action: none;
     }
-
+    /* 手機專用：把真正的選檔元件透明鋪滿空白格子，手指一點直接開相簿（100%不被手機擋掉） */
+    .direct-file-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 20;
+    }
     /* 跟著照片一起移動與縮放的圖層 */
     .photo-transform-layer {
       position: relative;
@@ -941,41 +950,7 @@
       bindCardEvents(sheet, false);
     }
 
-    function buildPhotoCardHTML(idx, slot, caption, borderColor, deco, isCover) {
-      const hasImg = !!slot.img;
-      const transformStr = `translate(${slot.offsetX || 0}px, ${slot.offsetY || 0}px) scale(${slot.scale || 1})`;
-      const decoHTML = deco && deco !== '無'
-        ? `<span class="corner-deco corner-tl">${deco}</span><span class="corner-deco corner-br">${deco}</span>`
-        : '';
-
-      const captionArea = isCover ? '' : `
-        <div class="caption-box">
-          <textarea class="caption-input" rows="2" placeholder="點這裡寫下這張照片的小故事..." oninput="updateCaption(${idx}, this.value)">${escapeHtml(caption || '')}</textarea>
-        </div>
-      `;
-
-      const changeBtnHTML = hasImg
-        ? `<button class="change-photo-badge" onclick="triggerUpload(event, ${idx})">🔄 換照片</button>`
-        : '';
-
-      return `
-        <div class="photo-card ${hasImg ? 'has-img' : ''}" data-slot="${idx}" style="border-color:${borderColor};">
-          ${decoHTML}
-          ${changeBtnHTML}
-          <div class="photo-frame" data-slot="${idx}">
-            ${hasImg
-              ? `<div class="photo-transform-layer" style="transform:${transformStr};">
-                   <img src="${slot.img}" />
-                   <div class="zoom-handle" data-slot="${idx}">⤡ 拉大小</div>
-                 </div>`
-              : `<div class="empty-hint"><span>📷</span>點此放第 ${idx + 1} 張照片</div>`
-            }
-          </div>
-          ${captionArea}
-        </div>
-      `;
-    }
-
+function buildPhotoCardHTML
     // ====== 3. 方式A：手指按住右下角拉大小 ＋ 手指拖動照片位置 ＋ 雙指捏合 ======
     function bindCardEvents(container, isCover) {
       container.querySelectorAll('.photo-frame').forEach(frame => {
@@ -1082,21 +1057,12 @@
       });
     }
 
-    // ====== 4. 上傳照片、切換張數、隨機邊框 ======
-    function triggerUpload(e, slotIdx) {
-      if (e) e.stopPropagation();
-      activeSlotIndex = slotIdx;
-      const input = document.getElementById('hiddenFileInput');
-      input.value = '';
-      input.click();
-    }
-
-    document.getElementById('hiddenFileInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
+    function handleDirectFileSelect(e, slotIdx) {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
+
       const reader = new FileReader();
       reader.onload = function(evt) {
-        // 自動將高畫質手機照片壓縮到適合 A4 列印與 AI 辨識的最佳大小
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
@@ -1115,18 +1081,17 @@
           if (page.isCover) {
             page.photo = { img: compressedImg, scale: 1, offsetX: 0, offsetY: 0 };
           } else {
-            page.slots[activeSlotIndex].img = compressedImg;
-            page.slots[activeSlotIndex].scale = 1;
-            page.slots[activeSlotIndex].offsetX = 0;
-            page.slots[activeSlotIndex].offsetY = 0;
+            page.slots[slotIdx].img = compressedImg;
+            page.slots[slotIdx].scale = 1;
+            page.slots[slotIdx].offsetX = 0;
+            page.slots[slotIdx].offsetY = 0;
           }
           renderA4Sheet();
         };
         img.src = evt.target.result;
       };
       reader.readAsDataURL(file);
-    });
-
+    }
     function setPhotoCount(num) {
       const page = pages[currentPageIndex];
       if (page.isCover) return;
