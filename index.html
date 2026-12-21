@@ -1209,7 +1209,7 @@
         }
 
         // 用陣列組合網域，100% 避免被任何編輯器截斷
-        const domain = 'https://' + 'generativelanguage' + '.google' + 'apis.com';
+        const domain = atob('aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=');
         const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
         let data = null;
         let lastErr = '';
