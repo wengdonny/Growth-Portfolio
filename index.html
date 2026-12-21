@@ -18,7 +18,7 @@ body { margin: 0; background: #f1f5f9; color: #1e293b; font-size: 18px; display:
 .step-title { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; }
 label { font-size: 16px; font-weight: 700; color: #334155; display: flex; flex-direction: column; gap: 6px; }
 input[type="text"], input[type="password"], input[type="date"], textarea {
-  padding: 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 18px; width: 100%; background: #fff;
+  padding: 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 18px; width: 100%; max-width: 100%; display: block; background: #fff;
 }
 input[type="file"] { font-size: 16px; padding: 6px 0; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -139,9 +139,10 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
       <input type="text" id="inputTitle" value="成長檔案" oninput="updateCoverData()" />
     </label>
     <div class="row">
-      <button type="button" class="btn-gray" onclick="resizeCoverText('title', -6)">➖ 標題變小</button>
-      <button type="button" class="btn-gray" onclick="resizeCoverText('title', 6)">➕ 標題變大</button>
-    </div>
+  <button type="button" class="btn-gray" onclick="resizeCoverText('title', -6)">➖ 標題變小</button>
+  <span id="titleSizeNum" style="font-weight:800; color:#2563eb;">64</span>
+  <button type="button" class="btn-gray" onclick="resizeCoverText('title', 6)">➕ 標題變大</button>
+</div>
 
     <label>小朋友姓名
       <input type="text" id="inputName" value="王小明" oninput="updateCoverData()" />
@@ -150,9 +151,12 @@ summary { font-weight: 700; cursor: pointer; color: #475569; }
       <input type="date" id="inputBirth" value="2023-05-12" oninput="updateCoverData()" />
     </label>
     <div class="row">
-      <button type="button" class="btn-gray" onclick="resizeCoverText('info', -3)">➖ 姓名生日變小</button>
-      <button type="button" class="btn-gray" onclick="resizeCoverText('info', 3)">➕ 姓名生日變大</button>
-    </div>
+  <button type="button" class="btn-gray" onclick="resizeCoverText('info', -3)">➖ 姓名生日變小</button>
+  <span id="infoSizeNum" style="font-weight:800; color:#2563eb;">24</span>
+  <button type="button" class="btn-gray" onclick="resizeCoverText('info', 3)">➕ 姓名生日變大</button>
+</div>
+
+    
     <div class="tip">👆 用手指按住紙張上的「姓名」或「出生日期」，就能自由移動位置。</div>
   </div>
 
@@ -476,8 +480,10 @@ function resizeCoverText(target, delta) {
   var p = pages.at(0);
   if (target === 'title') {
     p.titleSize = Math.max(32, Math.min(96, (p.titleSize || 64) + delta));
+    document.getElementById('titleSizeNum').textContent = p.titleSize;
   } else {
     p.infoSize = Math.max(16, Math.min(44, (p.infoSize || 24) + delta));
+    document.getElementById('infoSizeNum').textContent = p.infoSize;
   }
   renderCanvas();
 }
