@@ -934,8 +934,9 @@
       // 內頁（1~6張）
       let cardsHTML = '';
       for (let i = 0; i < page.count; i++) {
-        const slot = page.slots[i];
-        cardsHTML += buildPhotoCardHTML(i, slot, slot.caption, theme.border, page.deco, false);
+if (!page.slots[i]) page.slots[i] = { img: null, caption: '', scale: 1, offsetX: 0, offsetY: 0 };
+const slot = page.slots[i];
+cardsHTML += buildPhotoCardHTML(i, slot, slot.caption || '', theme.border, page.deco, false);
       }
 
       sheet.innerHTML = `
